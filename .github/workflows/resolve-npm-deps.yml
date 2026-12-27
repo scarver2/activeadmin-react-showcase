@@ -1,0 +1,26 @@
+name: Isolated npm security lock resolution
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+      - name: Resolve explicit patched dependencies without lifecycle scripts
+        run: npm install --package-lock-only --ignore-scripts
+      - name: Apply compatible transitive audit fixes
+        run: npm audit fix --package-lock-only --ignore-scripts
+      - name: Export generated lock for review
+        if: always()
+        run: |
+          printf 'NPM_LOCK_GZIP_BASE64='
+          gzip -c package-lock.json | base64 -w0
+          printf '\n'
