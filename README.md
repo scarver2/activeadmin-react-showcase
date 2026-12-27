@@ -23,7 +23,7 @@ primitive belongs in the gem.
 
 ## Foundation stack
 
-- Ruby 4.0.6, Rails 8.1.3.1, and ActiveAdmin 4.0.0.beta22
+- Ruby 4.1.0, Rails 8.1.3.1, and ActiveAdmin 4.0.0.beta22
 - `activeadmin-react 0.2.0`, pinned to accepted upstream source until that release is published, with optional local sibling source override
 - `activeadmin-themes 0.1.0.pre`, pinned to its reviewed source contract and installed as an application-owned V3 recipe
 - A per-administrator V3 Classic / Texas Bluebonnet switcher that shares semantic tokens with representative React islands
