@@ -118,6 +118,13 @@ jobs:
         uses: actions/checkout@v7
       - name: Build production image without publishing
         run: docker build --tag activeadmin-react-showcase:ci .
+      - name: Verify Vips in the built image
+        run: |
+          docker run --rm --network none \
+            --env APP_HOST=showcase.example.test \
+            --env SECRET_KEY_BASE_DUMMY=1 \
+            --entrypoint ./bin/rails activeadmin-react-showcase:ci runner \
+            'require "vips"; abort "Expected the Vips variant processor" unless ActiveStorage.variant_processor == :vips; abort "Vips resize failed" unless Vips::Image.black(2, 2).resize(0.5).width == 1'
 
   deployment_config:
     runs-on: ubuntu-latest
