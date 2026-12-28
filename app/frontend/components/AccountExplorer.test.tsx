@@ -104,9 +104,11 @@ describe("AccountExplorer", () => {
       actions: [inspector.actions[0]],
       metrics: { activeUsers: 0, recordedOn: null, revenueCents: 0 }
     }
-    const fetchMock = vi.fn()
-      .mockImplementationOnce(() => response(populated))
-      .mockImplementationOnce(() => response(emptyObservation))
+    const fetchMock = vi.fn((url: string) => {
+      if (url.startsWith("/accounts?")) return response(populated)
+      if (url === populated.rows[0].inspectorHref) return response(emptyObservation)
+      throw new Error(`Unexpected request: ${url}`)
+    })
     vi.stubGlobal("fetch", fetchMock)
     render(<AccountExplorer endpoint="/accounts" />)
 
