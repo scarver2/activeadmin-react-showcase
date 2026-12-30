@@ -4,7 +4,7 @@
 
 ## Evaluation decision
 
-Showcase adopts Noticed 3.0.0 as its canonical notification projection and
+Showcase adopts Noticed 3.1.0 as its canonical notification projection and
 delivery layer. The gem is MIT-licensed, Rails-native, and supplies the four
 pieces this boundary needs without claiming domain ownership: polymorphic
 source records, recipient-specific durable notification rows, durable

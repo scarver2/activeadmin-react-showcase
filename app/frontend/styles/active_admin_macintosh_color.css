@@ -1,0 +1,204 @@
+/* lib/active_admin/themes/recipes/macintosh_color/foundation/tokens.css */
+body[data-activeadmin-theme="macintosh_color"] {
+  --macintosh-color-desk: #578382;
+  --macintosh-color-paper: #fff;
+  --macintosh-color-ink: #10121a;
+  --macintosh-color-selected: #223d87;
+  --macintosh-color-highlight: #fff;
+  --macintosh-color-edge: #565869;
+  --macintosh-color-face: #dedee5;
+}
+
+/* lib/active_admin/themes/recipes/macintosh_color/foundation/base.css */
+body[data-activeadmin-theme="macintosh_color"] .macintosh-color-workspace {
+  background: var(--macintosh-color-desk);
+  border: 1px solid var(--macintosh-color-ink);
+  color: var(--macintosh-color-ink);
+  color-scheme: light;
+  font: 0.9375rem/1.35 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+  & a { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+  & :is(a, button, input, select, summary, [tabindex]):focus-visible {
+    outline: 3px solid var(--macintosh-color-ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px var(--macintosh-color-paper);
+  }
+  & ::selection { color: var(--macintosh-color-highlight); background: var(--macintosh-color-selected); }
+}
+
+/* lib/active_admin/themes/recipes/macintosh_color/components/navigation.css */
+body[data-activeadmin-theme="macintosh_color"] .macintosh-color-screen-header, body[data-activeadmin-theme="macintosh_color"] .macintosh-color-navigation, body[data-activeadmin-theme="macintosh_color"] .macintosh-color-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  padding: 0.35rem 0.85rem;
+  background: var(--macintosh-color-paper);
+  border-bottom: 1px solid var(--macintosh-color-ink);
+}
+body[data-activeadmin-theme="macintosh_color"] .macintosh-color-screen-header, body[data-activeadmin-theme="macintosh_color"] .macintosh-color-footer { justify-content: space-between; font-size: 0.8125rem; }
+body[data-activeadmin-theme="macintosh_color"] .macintosh-color-navigation {
+  gap: 0;
+  font-weight: 650;
+  & a { padding: 0.35rem 0.65rem; text-decoration: none; }
+  & a:hover, & a:focus-visible { background: var(--macintosh-color-selected); color: var(--macintosh-color-highlight); }
+}
+
+/* lib/active_admin/themes/recipes/macintosh_color/components/launchers.css */
+body[data-activeadmin-theme="macintosh_color"] .macintosh-color-launcher-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  justify-content: flex-start;
+  & p { background: var(--macintosh-color-paper); padding: 0.2rem 0.4rem; font-size: 0.75rem; }
+}
+body[data-activeadmin-theme="macintosh_color"] .macintosh-color-launcher {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  & span { background: var(--macintosh-color-paper); padding-inline: 0.25rem; }
+  & .macintosh-color-launcher-art {
+    width: 1.65rem;
+    height: 2rem;
+    border: 2px solid var(--macintosh-color-ink);
+    box-shadow: 2px 2px var(--macintosh-color-ink);
+    background: repeating-linear-gradient(var(--macintosh-color-edge) 0 1px, transparent 1px 4px) content-box, var(--macintosh-color-paper);
+    padding: 0.35rem 0.2rem;
+  }
+}
+
+/* lib/active_admin/themes/recipes/macintosh_color/components/windows.css */
+body[data-activeadmin-theme="macintosh_color"] .macintosh-color-window {
+  min-width: 0;
+  background: var(--macintosh-color-paper);
+  border: 1px solid var(--macintosh-color-ink);
+  box-shadow: 2px 2px var(--macintosh-color-ink);
+}
+body[data-activeadmin-theme="macintosh_color"] .macintosh-color-window-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  padding: 0.25rem 0.5rem;
+  border-bottom: 1px solid var(--macintosh-color-ink);
+  &::before, &::after {
+    content: "";
+    flex: 1;
+    height: 0.8125rem;
+    background: repeating-linear-gradient(var(--macintosh-color-ink) 0 1px, transparent 1px 2px);
+  }
+}
+body[data-activeadmin-theme="macintosh_color"] .macintosh-color-window-content { padding: 0.85rem; }
+body[data-activeadmin-theme="macintosh_color"] .macintosh-color-window-actions { margin-block-start: 0.75rem; text-align: end; }
+body[data-activeadmin-theme="macintosh_color"] .macintosh-color-wide-window { grid-column: 1 / -1; }
+body[data-activeadmin-theme="macintosh_color"] .macintosh-color-side-window .macintosh-color-window-content { padding: 1rem; }
+body[data-activeadmin-theme="macintosh_color"] .macintosh-color-window-header {
+  background: var(--macintosh-color-face);
+  box-shadow: inset 1px 1px white, inset -1px -1px var(--macintosh-color-edge);
+  &::before, &::after {
+    background: repeating-linear-gradient(#838394 0 1px, white 1px 2px, transparent 2px 3px);
+  }
+}
+body[data-activeadmin-theme="macintosh_color"] .macintosh-color-side-window {
+  border-color: var(--macintosh-color-edge);
+  background: var(--macintosh-color-face);
+  box-shadow: 1px 1px var(--macintosh-color-edge), inset 1px 1px white;
+}
+body[data-activeadmin-theme="macintosh_color"] .macintosh-color-primary-window .macintosh-color-window-header span {
+  border-inline: 3px double var(--macintosh-color-selected);
+  padding-inline: 0.6rem;
+}
+
+/* lib/active_admin/themes/recipes/macintosh_color/components/data.css */
+body[data-activeadmin-theme="macintosh_color"] .macintosh-color-data-region {
+  overflow-x: auto;
+  border: 1px solid var(--macintosh-color-ink);
+  background: var(--macintosh-color-paper);
+}
+body[data-activeadmin-theme="macintosh_color"] .macintosh-color-data-table {
+  width: 100%;
+  min-width: 30rem;
+  border-collapse: collapse;
+  text-align: start;
+  font-size: 0.875rem;
+  & caption { padding: 0.35rem; font-size: 0.8125rem; }
+  & th, & td { padding: 0.28rem 0.5rem; text-align: start; }
+  & thead { background: var(--macintosh-color-face); border-block: 1px solid var(--macintosh-color-ink); }
+  & thead th + th { border-left: 1px solid var(--macintosh-color-edge); }
+  & tbody tr:focus-within, & tbody tr:hover { background: var(--macintosh-color-selected); color: var(--macintosh-color-highlight); }
+}
+body[data-activeadmin-theme="macintosh_color"] .macintosh-color-status { font-size: 0.8125rem; padding-bottom: 0.5rem; }
+body[data-activeadmin-theme="macintosh_color"] .macintosh-color-status-tag { border: 1px solid currentColor; padding-inline: 0.35rem; }
+body[data-activeadmin-theme="macintosh_color"] .macintosh-color-data-region { padding: 2px; box-shadow: inset 2px 2px var(--macintosh-color-edge); }
+body[data-activeadmin-theme="macintosh_color"] .macintosh-color-data-table thead th { box-shadow: inset 1px 1px white, inset -1px -1px #90909b; }
+body[data-activeadmin-theme="macintosh_color"] .macintosh-color-status-tag { border-radius: 0.5rem; }
+
+/* lib/active_admin/themes/recipes/macintosh_color/components/forms.css */
+body[data-activeadmin-theme="macintosh_color"] .macintosh-color-form {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+  & label { font-weight: 650; }
+  & select, & input:not([type="submit"]) {
+    min-width: 0;
+    width: 100%;
+    background: var(--macintosh-color-paper);
+    color: var(--macintosh-color-ink);
+    border: 1px solid var(--macintosh-color-ink);
+    padding: 0.4rem;
+    appearance: auto;
+  }
+}
+body[data-activeadmin-theme="macintosh_color"] .macintosh-color-help { font-size: 0.8125rem; }
+body[data-activeadmin-theme="macintosh_color"] .macintosh-color-actions { display: flex; flex-wrap: wrap; justify-content: end; gap: 1rem; padding: 0.5rem; }
+body[data-activeadmin-theme="macintosh_color"] .macintosh-color-actions :is(.macintosh-color-primary-action, .macintosh-color-secondary-action) {
+  display: inline-grid;
+  place-items: center;
+  background: var(--macintosh-color-face);
+  color: var(--macintosh-color-ink);
+  cursor: pointer;
+  border: 1px solid var(--macintosh-color-ink);
+  border-radius: 0.55rem;
+  padding: 0.35rem 1rem;
+  text-decoration: none;
+}
+body[data-activeadmin-theme="macintosh_color"] .macintosh-color-actions .macintosh-color-primary-action { box-shadow: 0 0 0 2px var(--macintosh-color-paper), 0 0 0 5px var(--macintosh-color-ink); }
+body[data-activeadmin-theme="macintosh_color"] .macintosh-color-actions :is(a, input):active { color: var(--macintosh-color-highlight); background: var(--macintosh-color-selected); }
+body[data-activeadmin-theme="macintosh_color"] .macintosh-color-form select { box-shadow: inset 2px 2px #9393a3; }
+body[data-activeadmin-theme="macintosh_color"] .macintosh-color-actions .macintosh-color-secondary-action { box-shadow: inset 1px 1px white, inset -1px -1px var(--macintosh-color-edge); }
+
+/* lib/active_admin/themes/recipes/macintosh_color/surfaces/workspace.css */
+body[data-activeadmin-theme="macintosh_color"] .macintosh-color-workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 29%);
+  align-items: start;
+  gap: 1.25rem;
+  padding: 0 1.25rem 1.25rem;
+}
+body[data-activeadmin-theme="macintosh_color"] .macintosh-color-footer {
+  border-block-start: 1px solid var(--macintosh-color-ink);
+  border-block-end: 0;
+}
+
+/* lib/active_admin/themes/recipes/macintosh_color/hardening/responsive.css */
+@media (max-width: 64rem) {
+  body[data-activeadmin-theme="macintosh_color"] .macintosh-color-workspace-grid { grid-template-columns: minmax(0, 1fr); padding-inline: 0.6rem; }
+  body[data-activeadmin-theme="macintosh_color"] .macintosh-color-launcher-group { justify-content: center; }
+}
+@media (pointer: coarse) {
+  body[data-activeadmin-theme="macintosh_color"] .macintosh-color-workspace :is(.macintosh-color-actions > *, .macintosh-color-navigation a, select, summary) { min-height: 44px; }
+}
+
+/* lib/active_admin/themes/recipes/macintosh_color/hardening/preferences.css */
+@media (prefers-reduced-motion: reduce) {
+  body[data-activeadmin-theme="macintosh_color"] .macintosh-color-workspace * { transition: none; animation: none; scroll-behavior: auto; }
+}
+@media (forced-colors: active) {
+  body[data-activeadmin-theme="macintosh_color"] .macintosh-color-workspace { background: Canvas; color: CanvasText; }
+  body[data-activeadmin-theme="macintosh_color"] .macintosh-color-workspace :focus-visible { outline: 3px solid Highlight; }
+  body[data-activeadmin-theme="macintosh_color"] .macintosh-color-data-table tbody tr:focus-within { outline: 2px solid Highlight; }
+  body[data-activeadmin-theme="macintosh_color"] .macintosh-color-actions .macintosh-color-primary-action { border: 3px double ButtonText; }
+}
