@@ -165,6 +165,32 @@ RSpec.describe "ActiveAdmin Themes integration" do
       .to eq(ActiveAdmin::Themes::Recipes::MacintoshMono.source)
   end
 
+  it "keeps the committed Atari ST recipe identical to the pinned gem source" do
+    recipe = ActiveAdmin::Themes::Recipe.new(
+      root: Rails.root.to_s,
+      entrypoint: "app/frontend/styles/active_admin.css",
+      key: :atari_st,
+      active_admin_version: ActiveAdmin::VERSION
+    )
+
+    expect(recipe.status).to eq(:identical)
+    expect(Rails.root.join("app/frontend/styles/active_admin_atari_st.css").binread)
+      .to eq(ActiveAdmin::Themes::Recipes::AtariSt.source)
+  end
+
+  it "keeps the committed C64 GEOS recipe identical to the pinned gem source" do
+    recipe = ActiveAdmin::Themes::Recipe.new(
+      root: Rails.root.to_s,
+      entrypoint: "app/frontend/styles/active_admin.css",
+      key: :c64_geos,
+      active_admin_version: ActiveAdmin::VERSION
+    )
+
+    expect(recipe.status).to eq(:identical)
+    expect(Rails.root.join("app/frontend/styles/active_admin_c64_geos.css").binread)
+      .to eq(ActiveAdmin::Themes::Recipes::C64Geos.source)
+  end
+
   it "keeps Haiku beta6 presentation entirely gem-owned" do
     entrypoint = Rails.root.join("app/frontend/styles/active_admin.css").read
 
