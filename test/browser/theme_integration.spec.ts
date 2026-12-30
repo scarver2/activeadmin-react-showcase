@@ -53,3 +53,23 @@ test("keeps the themed server fallback useful without JavaScript", async ({ brow
 
   await context.close()
 })
+
+test("keeps V3 account rows inside the page in both palettes", async ({ page }) => {
+  await signIn(page)
+  await page.goto("/admin/accounts")
+  for (const palette of ["light", "dark"]) {
+    const dark = palette === "dark"
+    if (await page.locator("html.dark").count() !== Number(dark)) {
+      await page.getByRole("button", { name: "Toggle dark mode" }).click()
+    }
+    await expect(page.locator("html.dark")).toHaveCount(Number(dark))
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: 1000 })
+      await expect(page.locator("table.data-table")).toBeVisible()
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+      if (process.env.CAPTURE_SHOWCASE_SCREENSHOTS) {
+        await page.screenshot({ fullPage: true, path: `docs/screenshots/v3-accounts-${width}-${palette}.png` })
+      }
+    }
+  }
+})
