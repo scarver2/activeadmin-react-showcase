@@ -20,6 +20,10 @@ for (const key of ["macintosh_mono", "macintosh_color"]) {
         await expect(study).toHaveCSS("color-scheme", "light")
         await expect(study.getByRole("region", { name: "Account records" })).toHaveCSS("overflow-x", "auto")
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+        const footer = study.locator("footer")
+        await expect(footer).toHaveCSS("border-block-start-width", "1px")
+        await expect(footer).toHaveCSS("border-block-start-style", "solid")
+        await expect(footer).toHaveCSS("border-block-end-width", "0px")
         if (process.env.CAPTURE_SHOWCASE_SCREENSHOTS) {
           await page.screenshot({ fullPage: true, path: `docs/screenshots/${key}-${width}-${mode}.png` })
         }

@@ -163,7 +163,10 @@ body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-workspace-grid {
   gap: 1.25rem;
   padding: 0 1.25rem 1.25rem;
 }
-body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-footer { border-block: 1px solid var(--macintosh-mono-ink) 0; }
+body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-footer {
+  border-block-start: 1px solid var(--macintosh-mono-ink);
+  border-block-end: 0;
+}
 
 /* lib/active_admin/themes/recipes/macintosh_mono/hardening/responsive.css */
 @media (max-width: 64rem) {
