@@ -17,15 +17,6 @@ GIT
       sqlite3 (~> 2.0)
 
 GIT
-  remote: https://github.com/scarver2/activeadmin-react.git
-  revision: 40ac735f8307152bedafd06101cedbc0f93b1130
-  ref: 40ac735f8307152bedafd06101cedbc0f93b1130
-  specs:
-    activeadmin-react (0.2.0)
-      activeadmin (>= 4.0.0.beta22, < 5)
-      rails (>= 8.0, < 9)
-
-GIT
   remote: https://github.com/scarver2/activeadmin-themes.git
   revision: 96db6599a0668cfa2338769b35b38262ba9f49d1
   ref: 96db6599a0668cfa2338769b35b38262ba9f49d1
@@ -100,6 +91,9 @@ GEM
       kaminari (>= 1.2.1)
       railties (>= 7.2)
       ransack (>= 4.0)
+    activeadmin-react (0.4.0)
+      activeadmin (>= 4.0.0.beta24, < 5)
+      rails (>= 8.0, < 9)
     activejob (8.1.4.1)
       activesupport (= 8.1.4.1)
       globalid (>= 0.3.6)
@@ -604,7 +598,7 @@ PLATFORMS
 DEPENDENCIES
   abbu (= 0.9.0)!
   activeadmin (= 4.0.0.beta24)
-  activeadmin-react (= 0.2.0)!
+  activeadmin-react (= 0.4.0)
   activeadmin-themes (= 0.2.0)!
   ancestry (= 5.1.0)
   bootsnap
@@ -659,7 +653,7 @@ CHECKSUMS
   actiontext (8.1.4.1) sha256=fb59611dc16e2b6bbfcec66793acfae6cdd64b1e35ef3f9175424f31e62c38da
   actionview (8.1.4.1) sha256=d25b4d9cf8d0c0195ffcfe8b2cf3fcbe6fea54fd7c17f1a9cb8182881463f12b
   activeadmin (4.0.0.beta24) sha256=06645b19bd7e938bf60c804ea911db4b4b28459617b57c0a6d1a0b0ebb708160
-  activeadmin-react (0.2.0)
+  activeadmin-react (0.4.0) sha256=92de107348be9764a383e5c94e411924a58e67130976711bd116be9df456d4a3
   activeadmin-themes (0.2.0)
   activejob (8.1.4.1) sha256=82c4c9311ea1016d5f7f134a0c5f9b6527cad5a6237f5f3f60aa17984ef36229
   activemodel (8.1.4.1) sha256=063caf105372fbc98b2d789e4be23de63ac5c043f7d9330f04e2caddb7012805
