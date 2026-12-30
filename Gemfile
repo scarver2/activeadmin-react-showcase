@@ -10,7 +10,7 @@ gem "activeadmin-react", "0.2.0", git: "https://github.com/scarver2/activeadmin-
     ref: "40ac735f8307152bedafd06101cedbc0f93b1130", require: false
 gem "activeadmin-themes", "0.2.0",
     git: "https://github.com/scarver2/activeadmin-themes.git",
-    ref: "96db6599a0668cfa2338769b35b38262ba9f49d1",
+    ref: "f70a6152d5a79c231fbdcac3ee4574a6221b0589",
     require: false
 gem "ancestry", "5.1.0"
 gem "bootsnap", require: false
