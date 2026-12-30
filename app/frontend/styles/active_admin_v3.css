@@ -1,5 +1,5 @@
 /* lib/active_admin/themes/recipes/v3/foundation/tokens.css
- * ActiveAdmin Themes: v3 recipe 1. Application-owned after explicit installation.
+ * ActiveAdmin Themes: v3 recipe 3. Application-owned after explicit installation.
  * AA3.5-inspired hierarchy on AA4/Tailwind4; not historical CSS.
  * Native AA pages are recognized by #main-menu. Custom login layouts opt in
  * with data-activeadmin-theme="v3". Loading the Ruby gem never imports this file.
@@ -423,6 +423,12 @@ body:has(:where(#main-menu)) [data-theme-dashboard] {
       min-width: 2.75rem;
     }
   }
+}
+
+/* Keep short labels intact. The collection already scrolls independently. */
+body:has(:where(#main-menu)) .paginated-collection-contents .data-table {
+  & td[data-column="name"] { min-inline-size: 9rem; }
+  & td[data-column="status"] { min-inline-size: 6.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

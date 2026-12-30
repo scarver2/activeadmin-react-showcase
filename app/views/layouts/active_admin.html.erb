@@ -1,5 +1,5 @@
 <%# app/views/layouts/active_admin.html.erb %>
-<%# ActiveAdmin 4.0.0.beta23 upstream layout, SHA-256 97c8e7f31edfa37ec80705fec9676f2621e93762c3cdc4999a687b1639d973c0. %>
+<%# ActiveAdmin 4.0.0.beta24 upstream layout, SHA-256 97c8e7f31edfa37ec80705fec9676f2621e93762c3cdc4999a687b1639d973c0. %>
 <%# The only rendered divergence is the server-side full-theme body opt-in. %>
 <!doctype html>
 <html lang="<%= I18n.locale %>">
@@ -15,6 +15,10 @@
 <% activeadmin_theme = "amigaos_4" if request.path == admin_amigaos_4_laboratory_path %>
 <% activeadmin_theme = "aros_zune" if request.path == admin_aros_zune_laboratory_path %>
 <% activeadmin_theme = "haiku_beta6" if request.path == admin_haiku_beta6_laboratory_path %>
+<% activeadmin_theme = "macintosh_color" if request.path == admin_macintosh_color_laboratory_path %>
+<% activeadmin_theme = "macintosh_mono" if request.path == admin_macintosh_mono_laboratory_path %>
+<% activeadmin_theme = "atari_st" if request.path == admin_atari_st_laboratory_path %>
+<% activeadmin_theme = "c64_geos" if request.path == admin_c64_geos_laboratory_path %>
 <% activeadmin_theme = "video_toaster_4000" if request.path == admin_video_toaster_4000_laboratory_path %>
 <% activeadmin_theme = "mercury_flight" if request.path == admin_mercury_flight_laboratory_path %>
 <body class="bg-white dark:bg-gray-950/95 text-gray-950 dark:text-gray-100 antialiased"<% if activeadmin_theme %> data-activeadmin-theme="<%= activeadmin_theme %>"<% end %>>
