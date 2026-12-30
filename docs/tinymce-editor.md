@@ -57,12 +57,11 @@ The application bundles TinyMCE from the npm package and initializes it with
 the GPL license key. It uses only the open-source core and the bundled
 `autolink`, `code`, `link`, `lists`, and `wordcount` plugins. There is no Tiny
 Cloud script, API key, CDN, paid plugin, telemetry endpoint, or proprietary
-service dependency. See the package's `license.md` for the GPLv2-or-later and
-commercial dual-license terms.
+service dependency. See the upstream license linked below for the GPL terms used here.
 
 | Dependency | Version | Source | License used here |
 | --- | --- | --- | --- |
-| TinyMCE | `8.8.2` | [upstream source](https://github.com/tinymce/tinymce/tree/8.8.2/modules/tinymce) | [GNU GPL v2 or later](https://github.com/tinymce/tinymce/blob/8.8.2/modules/tinymce/license.md) |
+| TinyMCE | `8.12.0` | [upstream source](https://github.com/tinymce/tinymce/tree/8.12.0/modules/tinymce) | [GNU GPL v2 or later](https://github.com/tinymce/tinymce/blob/8.12.0/LICENSE.md) |
 
 `package-lock.json` is the immutable installation record used by local and
 hosted CI. No copied TinyMCE source or plugin artifact is committed separately.

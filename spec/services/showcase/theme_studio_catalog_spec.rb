@@ -10,7 +10,7 @@ RSpec.describe Showcase::ThemeStudioCatalog do
     architecture = catalog.fetch(:architecture)
 
     expect(architecture).to include(
-      recipeVersion: "2",
+      recipeVersion: "3",
       theme: { key: :v3, name: "ActiveAdmin V3" }
     )
     expect(architecture.fetch(:skin)).to include(key: :v3, parts: [ "foundation/tokens" ])
