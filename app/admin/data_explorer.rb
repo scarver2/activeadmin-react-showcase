@@ -30,9 +30,9 @@ ActiveAdmin.register_page "Data Explorer" do
       props: { endpoint: admin_data_explorer_accounts_path },
       fallback: lambda {
         safe_join([
-          content_tag(:p, "Accounts available without JavaScript remain canonical Rails pages."),
-          content_tag(:ul) do
-            safe_join(accounts.map { |account| content_tag(:li, link_to(account.name, admin_account_path(account))) })
+          tag.p("Accounts available without JavaScript remain canonical Rails pages."),
+          tag.ul do
+            safe_join(accounts.map { |account| tag.li(link_to(account.name, admin_account_path(account))) })
           end,
           link_to("Open the full Accounts index", admin_accounts_path)
         ])

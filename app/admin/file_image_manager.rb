@@ -20,10 +20,10 @@ ActiveAdmin.register_page "File Image Manager" do
       },
       fallback: lambda {
         safe_join([
-          content_tag(:p, "Assets remain downloadable and upload/delete remain ordinary Rails forms without JavaScript."),
-          content_tag(:ul) do
+          tag.p("Assets remain downloadable and upload/delete remain ordinary Rails forms without JavaScript."),
+          tag.ul do
             safe_join(assets.map do |asset|
-              content_tag(:li) do
+              tag.li do
                 safe_join([
                   link_to(asset.title, rails_blob_path(asset.file, disposition: "inline")),
                   button_to("Delete", routes.admin_showcase_asset_path(asset), method: :delete)

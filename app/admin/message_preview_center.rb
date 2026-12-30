@@ -10,8 +10,8 @@ if !Rails.env.production?
       panel("Demo") { para "Inspect deterministic development messages and bounded attachments. letter_opener_web remains the delivery mailbox; this page demonstrates safe rich preview boundaries." }
       react_component("MessagePreviewCenter", props: { messages: messages.map { |message| MessagePreview::Serializer.new(message).as_json } }, fallback: -> {
         safe_join(messages.map do |message|
-          content_tag(:article) do
-            safe_join([ content_tag(:h3, message.subject), content_tag(:p, "#{message.sender} → #{message.recipient}"), content_tag(:pre, message.text_body), content_tag(:ul) { safe_join(MessagePreview::Serializer.new(message).as_json.fetch(:attachments).map { |attachment| content_tag(:li, attachment[:url] ? link_to(attachment[:filename], attachment[:url]) : attachment[:filename]) }) } ])
+          tag.article do
+            safe_join([ tag.h3(message.subject), tag.p("#{message.sender} → #{message.recipient}"), tag.pre(message.text_body), tag.ul { safe_join(MessagePreview::Serializer.new(message).as_json.fetch(:attachments).map { |attachment| tag.li(attachment[:url] ? link_to(attachment[:filename], attachment[:url]) : attachment[:filename]) }) } ])
           end
         end)
       })

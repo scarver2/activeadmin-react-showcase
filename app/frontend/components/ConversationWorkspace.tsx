@@ -170,6 +170,8 @@ function renderMessageBody(message: ConversationMessage): ReactNode[] | string {
   const escaped = [...mentionByText.keys()]
     .sort((left, right) => right.length - left.length)
     .map(text => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+  // Every mention is escaped as literal text before joining.
+  // nosemgrep: detect-non-literal-regexp
   const parts = message.body.split(new RegExp(`(${escaped.join("|")})`, "gu"))
   return parts.map((part, index) => {
     const mention = mentionByText.get(part)

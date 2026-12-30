@@ -40,6 +40,8 @@ RSpec.describe "Personal saved workspaces" do
     post make_default_admin_saved_view_path(saved)
     expect(saved.reload).to be_default_view
     get default_workspace_admin_saved_views_path
+    # Response assertion only.
+    # nosemgrep: avoid-redirect
     expect(response).to redirect_to(admin_saved_view_path(saved))
     expect { post duplicate_admin_saved_view_path(saved) }.to change(admin.saved_views, :count).by(1)
     copy = admin.saved_views.order(:id).last
@@ -47,6 +49,8 @@ RSpec.describe "Personal saved workspaces" do
     expect(copy).not_to be_default_view
     expect { delete admin_saved_view_path(copy) }.to change(admin.saved_views, :count).by(-1)
     patch admin_saved_view_path(saved), params: { saved_view: { name: "Stale", lock_version: 0 } }
+    # Response assertion only.
+    # nosemgrep: avoid-redirect
     expect(response).to redirect_to(edit_admin_saved_view_path(saved))
     expect(saved.reload.name).to eq("Renamed")
   end

@@ -9,6 +9,8 @@ module Admin
     def create
       run = AgentConsole::Create.call(admin_user: current_admin_user, prompt: params.require(:prompt))
       respond_to do |format|
+        # Rails generates the local admin path.
+        # nosemgrep: avoid-redirect
         format.html { redirect_to admin_agent_console_path(run_id: run.public_id) }
         format.json { render json: serialize(run), status: :created }
       end

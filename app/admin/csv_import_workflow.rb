@@ -21,10 +21,10 @@ ActiveAdmin.register_page "CSV Import Workflow" do
         ]
         if csv_import&.status == "draft"
           default_mapping = { "first_name" => "first_name", "last_name" => "last_name", "email" => "email", "account" => "account" }
-          parts << content_tag(:p, "#{csv_import.row_count} rows validated. The fallback expects canonical headers.")
+          parts << tag.p("#{csv_import.row_count} rows validated. The fallback expects canonical headers.")
           parts << button_to("Confirm import", routes.confirm_admin_csv_import_workflow_import_path(csv_import.token), method: :post, params: { mappings: default_mapping })
         elsif csv_import
-          parts << content_tag(:p, "Status: #{csv_import.status}; #{csv_import.processed_rows}/#{csv_import.row_count} rows processed.")
+          parts << tag.p("Status: #{csv_import.status}; #{csv_import.processed_rows}/#{csv_import.row_count} rows processed.")
         end
         safe_join(parts)
       },

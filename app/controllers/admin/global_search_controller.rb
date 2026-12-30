@@ -16,7 +16,9 @@ module Admin
       item = Showcase::PaletteSearch.new(admin_user: current_admin_user).resolve(reference.fetch("kind"), reference.fetch("id"))
       session[:palette_recent] = ([ reference ] + recent_context.reject { |entry| entry == reference }).first(5)
       session[:palette_recent_owner] = current_admin_user.id
-      redirect_to item.fetch(:url)
+      # Server-selected destination restricted to this host.
+      # nosemgrep: avoid-redirect
+      redirect_to item.fetch(:url), allow_other_host: false
     end
 
     private

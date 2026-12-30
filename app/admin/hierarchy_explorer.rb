@@ -18,9 +18,9 @@ ActiveAdmin.register_page "Hierarchy Explorer" do
       },
       fallback: lambda {
         render_branch = lambda do |nodes|
-          content_tag(:ul) do
+          tag.ul do
             safe_join(nodes.map do |node|
-              content_tag(:li) do
+              tag.li do
                 safe_join([
                   link_to(node.title, edit_admin_hierarchy_node_path(node)),
                   node.has_children? ? render_branch.call(node.children.ordered) : nil
@@ -31,7 +31,7 @@ ActiveAdmin.register_page "Hierarchy Explorer" do
         end
 
         safe_join([
-          content_tag(:p, "The complete authorized hierarchy remains navigable without JavaScript."),
+          tag.p("The complete authorized hierarchy remains navigable without JavaScript."),
           render_branch.call(roots)
         ])
       },

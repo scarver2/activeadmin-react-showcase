@@ -25,7 +25,7 @@ ActiveAdmin.register_page "Live Jobs" do
       },
       fallback: lambda {
         safe_join([
-          content_tag(:p, "Live updates need JavaScript, but operation state and controls remain server-owned."),
+          tag.p("Live updates need JavaScript, but operation state and controls remain server-owned."),
           form_with(url: Rails.application.routes.url_helpers.admin_operations_path, method: :post) do |form|
             safe_join([
               form.hidden_field(:kind, value: "successful_demo"),
@@ -33,9 +33,9 @@ ActiveAdmin.register_page "Live Jobs" do
               form.submit("Start bounded demo operation")
             ])
           end,
-          content_tag(:ul) do
+          tag.ul do
             safe_join(operations.map do |operation|
-              content_tag(:li, "#{operation.public_id}: #{operation.state} — #{operation.progress}% — #{operation.message}")
+              tag.li("#{operation.public_id}: #{operation.state} — #{operation.progress}% — #{operation.message}")
             end)
           end
         ])

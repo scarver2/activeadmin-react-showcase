@@ -20,8 +20,8 @@ ActiveAdmin.register_page "Agent Console" do
           form_with(url: Rails.application.routes.url_helpers.admin_agent_runs_path, method: :post) do |form|
             safe_join([ form.label(:prompt, "Prompt"), form.text_field(:prompt, maxlength: 500, required: true), form.submit("Run demo agent") ])
           end,
-          content_tag(:ul) do
-            safe_join(runs.map { |run| content_tag(:li, "#{run.prompt} — #{run.state} — #{run.summary || 'No result yet'}") })
+          tag.ul do
+            safe_join(runs.map { |run| tag.li("#{run.prompt} — #{run.state} — #{run.summary || 'No result yet'}") })
           end
         ])
       },

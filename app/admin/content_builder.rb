@@ -8,9 +8,9 @@ ActiveAdmin.register_page "Content Builder" do
     panel("Demo") { para "Add, edit, remove, and reorder a deliberately small allowlist of content blocks, then persist the normalized result." }
     if document
       react_component("ContentBuilder", props: { document: ContentBuilder::Serializer.new(document).as_json }, fallback: lambda {
-        safe_join([ content_tag(:p, "The normalized document remains readable and editable without JavaScript."),
-                   content_tag(:h2, document.title),
-                   content_tag(:ol, safe_join(document.content_blocks.map { |block| content_tag(:li, "#{block.block_type}: #{block.body}") })),
+        safe_join([ tag.p("The normalized document remains readable and editable without JavaScript."),
+                   tag.h2(document.title),
+                   tag.ol(safe_join(document.content_blocks.map { |block| tag.li("#{block.block_type}: #{block.body}") })),
                    link_to("Edit document record", edit_admin_content_document_path(document)) ])
       }, class: "mt-6")
     else
