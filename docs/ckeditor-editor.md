@@ -49,7 +49,7 @@ plugins; tree-shaking excludes plugins that are not imported. The separate
 
 | Dependency | Version | Source | License used here |
 | --- | --- | --- | --- |
-| CKEditor 5 | `48.5.2` | [official source](https://github.com/ckeditor/ckeditor5/tree/v48.5.2) | [GNU GPL v2 or later](https://github.com/ckeditor/ckeditor5/blob/v48.5.2/packages/ckeditor5/LICENSE.md) |
+| CKEditor 5 | `49.3.2` | [official source](https://github.com/ckeditor/ckeditor5/tree/v49.3.2) | [GNU GPL v2 or later](https://github.com/ckeditor/ckeditor5/blob/v49.3.2/packages/ckeditor5/LICENSE.md) |
 
 The required configuration uses `licenseKey: "GPL"`. Everything is served from
 the application's compiled assets. There is no CKEditor Cloud script, CDN,

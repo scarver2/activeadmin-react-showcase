@@ -4,7 +4,7 @@
 
 ## Toolchain
 
-The repository pins Ruby 4.0.6 and Node 24.20.0 through mise. All project
+The repository pins Ruby 4.1.0 and Node 24.20.0 through mise. All project
 commands resolve those runtimes without relying on an interactive shell.
 
 ```bash
