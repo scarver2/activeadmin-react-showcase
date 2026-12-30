@@ -18,7 +18,7 @@ gem "image_processing", "~> 2.2"
 gem "ruby-vips"
 gem "jbuilder"
 gem "kamal", require: false
-gem "noticed", "3.1.0"
+gem "noticed", "3.3.0"
 gem "paper_trail", "17.0.0"
 gem "paper_trail_diff", "0.13.1"
 gem "propshaft"
