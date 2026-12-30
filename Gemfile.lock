@@ -17,15 +17,6 @@ GIT
       sqlite3 (~> 2.0)
 
 GIT
-  remote: https://github.com/scarver2/activeadmin-react.git
-  revision: 40ac735f8307152bedafd06101cedbc0f93b1130
-  ref: 40ac735f8307152bedafd06101cedbc0f93b1130
-  specs:
-    activeadmin-react (0.2.0)
-      activeadmin (>= 4.0.0.beta22, < 5)
-      rails (>= 8.0, < 9)
-
-GIT
   remote: https://github.com/scarver2/activeadmin-themes.git
   revision: f70a6152d5a79c231fbdcac3ee4574a6221b0589
   ref: f70a6152d5a79c231fbdcac3ee4574a6221b0589
@@ -100,6 +91,9 @@ GEM
       kaminari (>= 1.2.1)
       railties (>= 7.2)
       ransack (>= 4.0)
+    activeadmin-react (0.4.0)
+      activeadmin (>= 4.0.0.beta24, < 5)
+      rails (>= 8.0, < 9)
     activejob (8.1.4.1)
       activesupport (= 8.1.4.1)
       globalid (>= 0.3.6)
@@ -351,8 +345,8 @@ GEM
       racc (~> 1.4)
     nokogiri (1.19.8-x86_64-linux-musl)
       racc (~> 1.4)
-    noticed (3.0.0)
-      rails (>= 6.1.0)
+    noticed (3.1.0)
+      rails (>= 7.1.0)
     notiffany (0.1.3)
       nenv (~> 0.1)
       shellany (~> 0.0)
@@ -362,7 +356,7 @@ GEM
     paper_trail (17.0.0)
       activerecord (>= 7.1)
       request_store (~> 1.4)
-    paper_trail_diff (0.12.0)
+    paper_trail_diff (0.13.1)
       paper_trail (>= 16, < 18)
     parallel (2.1.0)
     parser (3.3.12.0)
@@ -518,7 +512,7 @@ GEM
       activesupport (>= 7.2)
     simplecov (1.4.0)
       prism (>= 1.5, < 3)
-    solid_cable (4.0.2)
+    solid_cable (4.1.0)
       actioncable (>= 7.2)
       activejob (>= 7.2)
       activerecord (>= 7.2)
@@ -551,10 +545,10 @@ GEM
       net-ssh (>= 2.8.0)
       ostruct
     thor (1.5.0)
-    thruster (0.1.26)
-    thruster (0.1.26-aarch64-linux)
-    thruster (0.1.26-x86_64-darwin)
-    thruster (0.1.26-x86_64-linux)
+    thruster (0.1.30)
+    thruster (0.1.30-aarch64-linux)
+    thruster (0.1.30-x86_64-darwin)
+    thruster (0.1.30-x86_64-linux)
     timeout (0.6.1)
     tsort (0.2.0)
     turbo-rails (2.0.23)
@@ -604,7 +598,7 @@ PLATFORMS
 DEPENDENCIES
   abbu (= 0.9.0)!
   activeadmin (= 4.0.0.beta24)
-  activeadmin-react (= 0.2.0)!
+  activeadmin-react (= 0.4.0)
   activeadmin-themes (= 0.2.0)!
   ancestry (= 5.1.0)
   bootsnap
@@ -623,9 +617,9 @@ DEPENDENCIES
   jbuilder
   kamal
   letter_opener_web (= 3.0.0)
-  noticed (= 3.0.0)
+  noticed (= 3.1.0)
   paper_trail (= 17.0.0)
-  paper_trail_diff (= 0.12.0)
+  paper_trail_diff (= 0.13.1)
   propshaft
   puma (>= 5.0)
   rails (= 8.1.4.1)
@@ -659,7 +653,7 @@ CHECKSUMS
   actiontext (8.1.4.1) sha256=fb59611dc16e2b6bbfcec66793acfae6cdd64b1e35ef3f9175424f31e62c38da
   actionview (8.1.4.1) sha256=d25b4d9cf8d0c0195ffcfe8b2cf3fcbe6fea54fd7c17f1a9cb8182881463f12b
   activeadmin (4.0.0.beta24) sha256=06645b19bd7e938bf60c804ea911db4b4b28459617b57c0a6d1a0b0ebb708160
-  activeadmin-react (0.2.0)
+  activeadmin-react (0.4.0) sha256=92de107348be9764a383e5c94e411924a58e67130976711bd116be9df456d4a3
   activeadmin-themes (0.2.0)
   activejob (8.1.4.1) sha256=82c4c9311ea1016d5f7f134a0c5f9b6527cad5a6237f5f3f60aa17984ef36229
   activemodel (8.1.4.1) sha256=063caf105372fbc98b2d789e4be23de63ac5c043f7d9330f04e2caddb7012805
@@ -769,13 +763,13 @@ CHECKSUMS
   nokogiri (1.19.8-x86_64-darwin) sha256=8ccd18b1e23c0372d2e30246ab90c1f5524c4e55f78d390f55fa8b0e313caf3b
   nokogiri (1.19.8-x86_64-linux-gnu) sha256=de01c1f90c5e195ef496cd1095a01cc509dd2a4c98ad59cbb444b51d05b73e2d
   nokogiri (1.19.8-x86_64-linux-musl) sha256=c46f10ec7a7d5d2a525623dbb71a3a0c4a6e3701e4e829bfa3aa8afa985a663a
-  noticed (3.0.0) sha256=cbb28f1624b9034117fbe7e1d36facfe624e9ad53a24aa149e2a676336ff8f98
+  noticed (3.1.0) sha256=59ab222dc4b589a7da1d5583bb8f2022e905372e9ded211ddf889811c9693f2e
   notiffany (0.1.3) sha256=d37669605b7f8dcb04e004e6373e2a780b98c776f8eb503ac9578557d7808738
   openssl (4.1.0) sha256=b5e2d34361ff57a5d8d66ca998da106c07810af57c95b840a470edd65bf2f207
   orm_adapter (0.5.0) sha256=aa5d0be5d540cbb46d3a93e88061f4ece6a25f6e97d6a47122beb84fe595e9b9
   ostruct (0.6.3) sha256=95a2ed4a4bd1d190784e666b47b2d3f078e4a9efda2fccf18f84ddc6538ed912
   paper_trail (17.0.0) sha256=1c2842061d3874ca7015908e821e2aa14f9b982af2acb2a7974713bf79021c85
-  paper_trail_diff (0.12.0) sha256=67ba67a6c8dd3276234979031ad9583f5a95b2752fc9f0849b6894c10c8eb1df
+  paper_trail_diff (0.13.1) sha256=a78733452c369ad9a81bd1f344cbee6e6129e1cc98b0cfed49a3e3b74d84e8dd
   parallel (2.1.0) sha256=b35258865c2e31134c5ecb708beaaf6772adf9d5efae28e93e99260877b09356
   parser (3.3.12.0) sha256=21a6d7f755d5a24dfbdc6e6b772e4e879a52e7631a88bc5a3a134606052c9828
   plist (3.7.2) sha256=d37a4527cc1116064393df4b40e1dbbc94c65fa9ca2eec52edf9a13616718a42
@@ -830,7 +824,7 @@ CHECKSUMS
   shellany (0.0.1) sha256=0e127a9132698766d7e752e82cdac8250b6adbd09e6c0a7fbbb6f61964fedee7
   shoulda-matchers (8.0.1) sha256=5dbb46e5765b9da225111b085e0819e8c8a121ff94bba430a153eb1ea2c60288
   simplecov (1.4.0) sha256=117ba07643c5f3a26faa127ef622740c0f07c07c11c132d53fc9c26512376bf4
-  solid_cable (4.0.2) sha256=084636a67679ad00d23088b33c84047e614bcf41ee559db24b414d83cdc42d03
+  solid_cable (4.1.0) sha256=828e3d509207b82b4f05f4e9c85f696994710679b52d511aa7f97ebd212d3226
   solid_cache (1.0.10) sha256=bc05a2fb3ac78a6f43cbb5946679cf9db67dd30d22939ededc385cb93e120d41
   solid_queue (1.7.0) sha256=6566b70b801d1c317c81bba7bcdd5677c019afac584a30374b4164002ca356d3
   sqlite3 (2.12.0) sha256=7ab9cba9abd35ad1348d0c7f873041f2a7867c1f46dda295218556e75063207c
@@ -843,10 +837,10 @@ CHECKSUMS
   sqlite3 (2.12.0-x86_64-linux-musl) sha256=c40d69cf945b942beb46e611b1b26aa15af1ba3c93fb61ef410da0e2e22aaf32
   sshkit (1.25.1) sha256=be3f10b9d6eb0b44d5eaba3f7cbe41bc6bb894bce4339688ac20124391455b78
   thor (1.5.0) sha256=e3a9e55fe857e44859ce104a84675ab6e8cd59c650a49106a05f55f136425e73
-  thruster (0.1.26) sha256=6e45e807086b29d51404841bd1ad493b67cd95892fd65dc5afcdd32e82e94ce8
-  thruster (0.1.26-aarch64-linux) sha256=2171cb34928c0250830008f535c4ab2ee57846cc3f5d3e96c3475f7b3de7a541
-  thruster (0.1.26-x86_64-darwin) sha256=c7f7f0cbefd8030ea03bf88f6a988f595a0618a35a1a0d358e729c6898eb5b6a
-  thruster (0.1.26-x86_64-linux) sha256=3117a6ee430663f845a0457699fe9a05232dcc6c396e2cc83504de5a223c60e8
+  thruster (0.1.30) sha256=745ccb0ca3ec2b975295ed02d021acde1ddc9393e09e0a49036fd4ed29d00f5d
+  thruster (0.1.30-aarch64-linux) sha256=39afb17798449c339945bc01ed16db1da35e398bc1639d51ec3dc837fdf209b7
+  thruster (0.1.30-x86_64-darwin) sha256=3ecbf171f8f1e7c065eb82d58474423420a1add8468f0b091ec12d90ba18598e
+  thruster (0.1.30-x86_64-linux) sha256=c08260ac7f097ef27ac5383438b9f835244e36d69a59b27e7f718072199f28f1
   timeout (0.6.1) sha256=78f57368a7e7bbadec56971f78a3f5ecbcfb59b7fcbb0a3ed6ddc08a5094accb
   tsort (0.2.0) sha256=9650a793f6859a43b6641671278f79cfead60ac714148aabe4e3f0060480089f
   turbo-rails (2.0.23) sha256=ee0d90733aafff056cf51ff11e803d65e43cae258cc55f6492020ec1f9f9315f
