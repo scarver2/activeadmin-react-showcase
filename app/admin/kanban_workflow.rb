@@ -16,15 +16,15 @@ ActiveAdmin.register_page "Kanban Workflow" do
       props: { items: items.map { |item| Workflow::Serializer.new(item).as_json } },
       fallback: lambda {
         safe_join(WorkflowItem::STATES.map do |state|
-          content_tag(:section) do
+          tag.section do
             safe_join([
-              content_tag(:h2, state.humanize),
-              content_tag(:ol) do
+              tag.h2(state.humanize),
+              tag.ol do
                 safe_join(items.select { |item| item.state == state }.map do |item|
-                  content_tag(:li) do
+                  tag.li do
                     safe_join([
-                      content_tag(:strong, item.title),
-                      content_tag(:p, item.context),
+                      tag.strong(item.title),
+                      tag.p(item.context),
                       form_with(url: admin_workflow_item_move_path(item), method: :patch) do |form|
                         safe_join([
                           form.label(:state, "State"),

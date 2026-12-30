@@ -21,7 +21,7 @@ ActiveAdmin.register_page "Safe Terminal" do
       },
       fallback: lambda {
         safe_join([
-          content_tag(:p, "The allowlisted command catalog and durable transcripts remain available without JavaScript."),
+          tag.p("The allowlisted command catalog and durable transcripts remain available without JavaScript."),
           form_with(url: routes.admin_terminal_executions_path, method: :post) do |form|
             safe_join([
               form.label(:command_key, "Allowlisted demo command"),
@@ -30,12 +30,12 @@ ActiveAdmin.register_page "Safe Terminal" do
               form.submit("Run safe command")
             ])
           end,
-          content_tag(:ol) do
+          tag.ol do
             safe_join(executions.map do |execution|
-              content_tag(:li) do
+              tag.li do
                 safe_join([
-                  content_tag(:strong, "#{execution.display_command} — #{execution.state}"),
-                  content_tag(:pre, execution.outputs.map(&:text).join("\n")),
+                  tag.strong("#{execution.display_command} — #{execution.state}"),
+                  tag.pre(execution.outputs.map(&:text).join("\n")),
                   if execution.terminal?
                     ""
                   else
@@ -45,12 +45,12 @@ ActiveAdmin.register_page "Safe Terminal" do
               end
             end)
           end,
-          content_tag(:h3, "Ruby"),
-          content_tag(:p, "SafeTerminal::Commands validates an exact registry key and Solid Queue performs fixed application work."),
-          content_tag(:h3, "JavaScript"),
-          content_tag(:p, "React owns xterm.js input and cursor-based Solid Cable replay."),
-          content_tag(:h3, "Architecture"),
-          content_tag(:p, "SQLite transcript → Solid Queue demo → Solid Cable transport → xterm.js presentation."),
+          tag.h3("Ruby"),
+          tag.p("SafeTerminal::Commands validates an exact registry key and Solid Queue performs fixed application work."),
+          tag.h3("JavaScript"),
+          tag.p("React owns xterm.js input and cursor-based Solid Cable replay."),
+          tag.h3("Architecture"),
+          tag.p("SQLite transcript → Solid Queue demo → Solid Cable transport → xterm.js presentation."),
           link_to("Read the safe-terminal guide", "https://github.com/scarver2/activeadmin-react-showcase/blob/master/docs/safe-terminal.md")
         ])
       },

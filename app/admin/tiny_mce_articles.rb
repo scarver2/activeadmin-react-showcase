@@ -38,7 +38,7 @@ ActiveAdmin.register TinyMceArticle do
       row :body_html do |article|
         div class: "tinymce-preview", data: { testid: "tinymce-preview" } do
           # TinyMceArticle stores only markup normalized by the server allowlist.
-          text_node article.body_html.html_safe # rubocop:disable Rails/OutputSafety
+          text_node sanitize(article.body_html, tags: Showcase::TinyMceDocument::ALLOWED_TAGS, attributes: Showcase::TinyMceDocument::ALLOWED_ATTRIBUTES)
         end
       end
       row :created_at

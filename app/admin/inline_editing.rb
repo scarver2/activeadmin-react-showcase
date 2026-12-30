@@ -15,7 +15,7 @@ ActiveAdmin.register_page "Inline Editing" do
         react_component(
           "InlineFieldEditor",
           props: { endpoint: routes.admin_inline_account_field_path(account), field: "status", label: "Status for #{account.name}", lockVersion: account.lock_version, options: Account::STATUSES, value: account.status },
-          fallback: -> { safe_join([ content_tag(:span, account.status), " ", link_to("Edit", edit_admin_account_path(account)) ]) }
+          fallback: -> { safe_join([ tag.span(account.status), " ", link_to("Edit", edit_admin_account_path(account)) ]) }
         )
       end
       column "Region" do |account|
@@ -23,7 +23,7 @@ ActiveAdmin.register_page "Inline Editing" do
           react_component(
             "InlineFieldEditor",
             props: { endpoint: routes.admin_inline_account_field_path(account), field: "region", label: "Region for #{account.name}", lockVersion: account.lock_version, options: Account::REGIONS, value: account.region },
-            fallback: -> { safe_join([ content_tag(:span, account.region), " ", link_to("Edit", edit_admin_account_path(account)) ]) }
+            fallback: -> { safe_join([ tag.span(account.region), " ", link_to("Edit", edit_admin_account_path(account)) ]) }
           )
         else
           status_tag(account.region, label: "Region locked while trial")

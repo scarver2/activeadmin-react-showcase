@@ -12,6 +12,8 @@ ActiveAdmin.register_page "Activity Timeline" do
     def load_timeline_source
       return unless params[:source].present?
 
+      # TimelineSources checks visibility for the signed-in admin.
+      # nosemgrep: check-unscoped-find
       @timeline_source = Showcase::TimelineSources.new.find(id: params[:source], admin_user: current_admin_user)
     rescue ActiveRecord::RecordNotFound
       head :not_found

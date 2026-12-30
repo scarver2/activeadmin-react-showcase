@@ -22,15 +22,15 @@ ActiveAdmin.register_page "Activity Center" do
       },
       fallback: lambda {
         safe_join([
-          content_tag(:p, "The latest 100 authenticated notifications remain actionable without JavaScript."),
+          tag.p("The latest 100 authenticated notifications remain actionable without JavaScript."),
           button_to("Create demo notification", routes.admin_activity_center_notifications_path, method: :post),
-          content_tag(:ol) do
+          tag.ol do
             safe_join(notifications.map do |item|
               serialized = ActivityCenter::Serializer.new(item).as_json
-              content_tag(:li, safe_join([
+              tag.li(safe_join([
                 link_to(serialized.fetch(:subject), serialized.fetch(:deepLink)),
-                content_tag(:span, " — #{serialized.fetch(:body)}"),
-                content_tag(:span, " — #{serialized.fetch(:attentionKind).humanize}, #{serialized.fetch(:priority)} priority"),
+                tag.span(" — #{serialized.fetch(:body)}"),
+                tag.span(" — #{serialized.fetch(:attentionKind).humanize}, #{serialized.fetch(:priority)} priority"),
                 button_to(
                   "Mark #{serialized.fetch(:read) ? 'unread' : 'read'}",
                   routes.admin_activity_center_notification_path(item),

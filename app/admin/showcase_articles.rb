@@ -37,7 +37,7 @@ ActiveAdmin.register ShowcaseArticle do
       row :rendered_html do |article|
         div class: "prose max-w-none" do
           # The model stores only server-sanitized markup.
-          text_node article.rendered_html.html_safe # rubocop:disable Rails/OutputSafety
+          text_node sanitize(article.rendered_html, tags: %w[a blockquote br code em h2 h3 li ol p strong u ul], attributes: %w[href rel])
         end
       end
       row :created_at

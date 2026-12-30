@@ -9,7 +9,9 @@ module Admin
     def create
       csv_import = CsvImports::Create.call(admin_user: current_admin_user, source: params.require(:source))
       respond_to do |format|
-        format.html { redirect_to "/admin/csv_import_workflow?token=#{csv_import.token}", notice: "CSV uploaded for review." }
+        # Rails generates the local admin path.
+        # nosemgrep: avoid-redirect
+        format.html { redirect_to admin_csv_import_workflow_path(token: csv_import.token), notice: "CSV uploaded for review." }
         format.json { render json: CsvImports::Serializer.new(csv_import, include_preview: true).as_json, status: :created }
       end
     rescue ActionController::ParameterMissing, CsvImports::Reader::InvalidFile => e

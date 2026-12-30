@@ -21,14 +21,14 @@ ActiveAdmin.register_page "Theme Studio" do
       fallback: lambda {
         architecture = catalog.fetch(:architecture)
         safe_join([
-          content_tag(:h2, "#{architecture.dig(:theme, :name)} baseline"),
-          content_tag(:p, "JavaScript is optional: the canonical recipe contract remains inspectable."),
-          content_tag(:dl, safe_join([
-            content_tag(:dt, "Skin"), content_tag(:dd, architecture.dig(:skin, :name)),
-            content_tag(:dt, "Composition"), content_tag(:dd, architecture.dig(:composition, :name)),
-            content_tag(:dt, "Recipe version"), content_tag(:dd, architecture.fetch(:recipeVersion))
+          tag.h2("#{architecture.dig(:theme, :name)} baseline"),
+          tag.p("JavaScript is optional: the canonical recipe contract remains inspectable."),
+          tag.dl(safe_join([
+            tag.dt("Skin"), tag.dd(architecture.dig(:skin, :name)),
+            tag.dt("Composition"), tag.dd(architecture.dig(:composition, :name)),
+            tag.dt("Recipe version"), tag.dd(architecture.fetch(:recipeVersion))
           ])),
-          content_tag(:p, "Use the installed deterministic recipe as the source of truth; interactive edits are reversible preview state only.")
+          tag.p("Use the installed deterministic recipe as the source of truth; interactive edits are reversible preview state only.")
         ])
       },
       class: "mt-6"

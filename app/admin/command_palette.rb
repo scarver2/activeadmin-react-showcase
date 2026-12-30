@@ -8,7 +8,9 @@ ActiveAdmin.register_page "Command Palette" do
     raise ActionController::BadRequest, "Explicit confirmation required" unless params[:confirmed] == "yes"
 
     destination = Showcase::PaletteCommands.new(admin_user: current_admin_user).execute(params[:command].to_s)
-    redirect_to destination, notice: "Command completed."
+    # Server-selected destination restricted to this host.
+    # nosemgrep: avoid-redirect
+    redirect_to destination, allow_other_host: false, notice: "Command completed."
   rescue ActiveRecord::RecordNotFound
     redirect_to admin_command_palette_path, alert: "That command is no longer available. Search again."
   end
@@ -27,6 +29,8 @@ ActiveAdmin.register_page "Command Palette" do
     if params[:command].present?
       panel "Confirm command" do
         begin
+          # PaletteCommands resolves only the signed-in admin’s records.
+          # nosemgrep: check-unscoped-find
           command = Showcase::PaletteCommands.new(admin_user: current_admin_user).find(params[:command])
           para command.fetch(:label)
           para "This changes your operation or notification. Ownership and availability are checked again when you confirm."
@@ -51,7 +55,7 @@ ActiveAdmin.register_page "Command Palette" do
 
     div class: "mt-6" do
       text_node safe_join([
-          content_tag(:p, "Search remains available as an ordinary authenticated Rails form without JavaScript."),
+          tag.p("Search remains available as an ordinary authenticated Rails form without JavaScript."),
           form_with(url: admin_command_palette_path, method: :get) do |form|
             safe_join([
               form.label(:q, "Search pages, accounts and articles"),
@@ -60,15 +64,15 @@ ActiveAdmin.register_page "Command Palette" do
             ])
           end,
           if search_error
-            content_tag(:p, search_error)
+            tag.p(search_error)
           elsif query.blank? && results.empty?
-            content_tag(:p, "Enter a search term to find a navigable showcase record.")
+            tag.p("Enter a search term to find a navigable showcase record.")
           elsif results.empty?
-            content_tag(:p, "No searchable records match “#{query}”.")
+            tag.p("No searchable records match “#{query}”.")
           else
-            content_tag(:ul) do
+            tag.ul do
               safe_join(results.map do |result|
-                content_tag(:li, link_to("#{result.fetch(:kind)}: #{result.fetch(:label)}", result.fetch(:visitUrl, result.fetch(:url))))
+                tag.li(link_to("#{result.fetch(:kind)}: #{result.fetch(:label)}", result.fetch(:visitUrl, result.fetch(:url))))
               end)
             end
           end

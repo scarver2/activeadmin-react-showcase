@@ -20,7 +20,7 @@ ActiveAdmin.register_page "Image Annotation Editor" do
         edit = annotation.canonical_edit_specification
         form_with url: routes.admin_image_annotation_path(asset), method: :patch do |form|
           safe_join([
-            content_tag(:h3, asset.title), image_tag(rails_blob_path(asset.file), alt: asset.title),
+            tag.h3(asset.title), image_tag(rails_blob_path(asset.file), alt: asset.title),
             form.label(:focal_x), form.number_field(:focal_x, min: 0, max: 1, step: 0.01, value: annotation.focal_x),
             form.label(:focal_y), form.number_field(:focal_y, min: 0, max: 1, step: 0.01, value: annotation.focal_y),
             helpers.label_tag("edit_specification_crop_x", "Crop x"), helpers.number_field_tag("edit_specification[crop_x]", edit["crop_x"], id: "edit_specification_crop_x", min: 0, max: 1, step: 0.01),

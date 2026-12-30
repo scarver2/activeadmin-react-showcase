@@ -26,15 +26,15 @@ ActiveAdmin.register_page "Calendar Scheduler" do
       },
       fallback: lambda {
         safe_join([
-          content_tag(:p, "The authenticated Rails schedule remains available without JavaScript."),
-          content_tag(:p, link_to("Create a scheduled event", new_admin_schedule_event_path)),
-          content_tag(:ol) do
+          tag.p("The authenticated Rails schedule remains available without JavaScript."),
+          tag.p(link_to("Create a scheduled event", new_admin_schedule_event_path)),
+          tag.ol do
             safe_join(events.map do |event|
-              content_tag(:li) do
+              tag.li do
                 safe_join([
-                  content_tag(:strong, event.title),
-                  content_tag(:span, " — #{event.localized_start.to_fs(:long)} (#{event.time_zone})"),
-                  content_tag(:span, " — "),
+                  tag.strong(event.title),
+                  tag.span(" — #{event.localized_start.to_fs(:long)} (#{event.time_zone})"),
+                  tag.span(" — "),
                   link_to("Edit", edit_admin_schedule_event_path(event))
                 ])
               end

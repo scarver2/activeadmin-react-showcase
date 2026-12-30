@@ -22,6 +22,8 @@ Rails.application.configure do
   config.public_file_server.headers = { "cache-control" => "public, max-age=3600" }
 
   # Show full error reports.
+  # Limited to test. Production disables detailed exceptions.
+  # nosemgrep: detailed-exceptions
   config.consider_all_requests_local = true
   config.cache_store = :null_store
   config.active_job.queue_adapter = ENV["ACTIVE_JOB_QUEUE_ADAPTER"]&.to_sym || :test

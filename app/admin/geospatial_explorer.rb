@@ -20,15 +20,15 @@ ActiveAdmin.register_page "Geospatial Explorer" do
       },
       fallback: lambda {
         safe_join([
-          content_tag(:p, "The same authorized locations remain available without JavaScript."),
-          content_tag(:table) do
+          tag.p("The same authorized locations remain available without JavaScript."),
+          tag.table do
             safe_join([
-              content_tag(:thead, content_tag(:tr, safe_join(%w[Name Category Coordinates].map { |label| content_tag(:th, label) }))),
-              content_tag(:tbody, safe_join(locations.map do |location|
-                content_tag(:tr, safe_join([
-                  content_tag(:td, link_to(location.name, admin_showcase_location_path(location))),
-                  content_tag(:td, location.category),
-                  content_tag(:td, "#{location.latitude}, #{location.longitude}")
+              tag.thead(tag.tr(safe_join(%w[Name Category Coordinates].map { |label| tag.th(label) }))),
+              tag.tbody(safe_join(locations.map do |location|
+                tag.tr(safe_join([
+                  tag.td(link_to(location.name, admin_showcase_location_path(location))),
+                  tag.td(location.category),
+                  tag.td("#{location.latitude}, #{location.longitude}")
                 ]))
               end))
             ])

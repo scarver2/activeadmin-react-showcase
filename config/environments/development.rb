@@ -14,6 +14,8 @@ Rails.application.configure do
   config.eager_load = false
 
   # Show full error reports.
+  # Limited to development. Production disables detailed exceptions.
+  # nosemgrep: detailed-exceptions
   config.consider_all_requests_local = true
 
   # Enable server timing.
