@@ -24,7 +24,7 @@ RSpec.describe "Showcase dashboard" do
     expect(response.body).to include("Healthy", "Attention", "Stable")
   end
 
-  it "preserves the beta23 layout, theme, and semantic-icon integration" do
+  it "preserves the beta24 layout, theme, and semantic-icon integration" do
     get admin_root_path
 
     expect(response).to have_http_status(:ok)
