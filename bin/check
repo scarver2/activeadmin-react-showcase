@@ -57,7 +57,7 @@ need() {
 }
 
 check_rubocop() { bin/rubocop; }
-check_bundler_audit() { bin/bundler-audit; }
+check_bundler_audit() { bin/bundler-audit check --update; }
 check_brakeman() { bin/brakeman --no-pager --quiet --exit-on-warn --exit-on-error; }
 
 check_semgrep() {
