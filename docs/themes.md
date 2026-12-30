@@ -69,7 +69,7 @@ the palette, shell, workspace, action, data, support, responsive and preference
 presentation. Showcase still owns the route, authentication, authorization,
 AccountExplorer behavior, native fallback and semantic HTML.
 
-ActiveAdmin 4.0.0.beta23 has no supported server-side body-attribute hook. The
+ActiveAdmin 4.0.0.beta24 has no supported server-side body-attribute hook. The
 host therefore carries an exact upstream layout override with one rendered
 divergence: the conditional Texas Bluebonnet data attribute. A source-parity
 spec pins the upstream layout hash and proves every other byte remains aligned;

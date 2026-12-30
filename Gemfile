@@ -5,25 +5,25 @@ source "https://rubygems.org"
 
 gem "abbu", "0.9.0", git: "https://github.com/scarver2/abbu.git",
     ref: "77eaedaeb0e5d328957c53df7dd5d04134cd4ffa"
-gem "activeadmin", "4.0.0.beta23"
-gem "activeadmin-react", "0.2.0", git: "https://github.com/scarver2/activeadmin-react.git",
-    ref: "40ac735f8307152bedafd06101cedbc0f93b1130", require: false
+gem "activeadmin", "4.0.0.beta24"
+gem "activeadmin-react", "0.4.0", require: false
 gem "activeadmin-themes", "0.2.0",
     git: "https://github.com/scarver2/activeadmin-themes.git",
-    ref: "96db6599a0668cfa2338769b35b38262ba9f49d1",
+    ref: "e21d23b4bbac90dbd788eb811b8562fb14813503",
     require: false
 gem "ancestry", "5.1.0"
 gem "bootsnap", require: false
 gem "devise"
-gem "image_processing", "~> 1.2"
+gem "image_processing", "~> 2.2"
+gem "ruby-vips"
 gem "jbuilder"
 gem "kamal", require: false
-gem "noticed", "3.0.0"
+gem "noticed", "3.1.0"
 gem "paper_trail", "17.0.0"
-gem "paper_trail_diff", "0.12.0"
+gem "paper_trail_diff", "0.13.1"
 gem "propshaft"
 gem "puma", ">= 5.0"
-gem "rails", "8.1.3.1"
+gem "rails", "8.1.4.1"
 gem "rails-active_search", "0.1.0",
     git: "https://github.com/basecamp/rails-active_search.git",
     ref: "1fb3967b4a3243e363947ccf141f66d3f929bcf8"
