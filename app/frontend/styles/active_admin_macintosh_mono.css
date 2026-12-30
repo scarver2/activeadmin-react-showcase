@@ -1,0 +1,186 @@
+/* lib/active_admin/themes/recipes/macintosh_mono/foundation/tokens.css */
+body[data-activeadmin-theme="macintosh_mono"] {
+  --macintosh-mono-desk: #fff;
+  --macintosh-mono-paper: #fff;
+  --macintosh-mono-ink: #000;
+  --macintosh-mono-selected: #000;
+  --macintosh-mono-highlight: #fff;
+  --macintosh-mono-edge: #000;
+  --macintosh-mono-face: #fff;
+}
+
+/* lib/active_admin/themes/recipes/macintosh_mono/foundation/base.css */
+body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-workspace {
+  background: var(--macintosh-mono-desk);
+  border: 1px solid var(--macintosh-mono-ink);
+  color: var(--macintosh-mono-ink);
+  color-scheme: light;
+  font: 0.9375rem/1.35 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+  & a { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+  & :is(a, button, input, select, summary, [tabindex]):focus-visible {
+    outline: 3px solid var(--macintosh-mono-ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px var(--macintosh-mono-paper);
+  }
+  & ::selection { color: var(--macintosh-mono-highlight); background: var(--macintosh-mono-selected); }
+}
+body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-workspace {
+  background-image: repeating-conic-gradient(#000 0 25%, transparent 0 50%);
+  background-size: 2px 2px;
+}
+
+/* lib/active_admin/themes/recipes/macintosh_mono/components/navigation.css */
+body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-screen-header, body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-navigation, body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  padding: 0.35rem 0.85rem;
+  background: var(--macintosh-mono-paper);
+  border-bottom: 1px solid var(--macintosh-mono-ink);
+}
+body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-screen-header, body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-footer { justify-content: space-between; font-size: 0.8125rem; }
+body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-navigation {
+  gap: 0;
+  font-weight: 650;
+  & a { padding: 0.35rem 0.65rem; text-decoration: none; }
+  & a:hover, & a:focus-visible { background: var(--macintosh-mono-selected); color: var(--macintosh-mono-highlight); }
+}
+
+/* lib/active_admin/themes/recipes/macintosh_mono/components/launchers.css */
+body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-launcher-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  justify-content: flex-end;
+  & p { background: var(--macintosh-mono-paper); padding: 0.2rem 0.4rem; font-size: 0.75rem; }
+}
+body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-launcher {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  & span { background: var(--macintosh-mono-paper); padding-inline: 0.25rem; }
+  & .macintosh-mono-launcher-art {
+    width: 1.65rem;
+    height: 2rem;
+    border: 2px solid var(--macintosh-mono-ink);
+    box-shadow: 2px 2px var(--macintosh-mono-ink);
+    background: repeating-linear-gradient(var(--macintosh-mono-edge) 0 1px, transparent 1px 4px) content-box, var(--macintosh-mono-paper);
+    padding: 0.35rem 0.2rem;
+  }
+}
+
+/* lib/active_admin/themes/recipes/macintosh_mono/components/windows.css */
+body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-window {
+  min-width: 0;
+  background: var(--macintosh-mono-paper);
+  border: 1px solid var(--macintosh-mono-ink);
+  box-shadow: 2px 2px var(--macintosh-mono-ink);
+}
+body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-window-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  padding: 0.25rem 0.5rem;
+  border-bottom: 1px solid var(--macintosh-mono-ink);
+  &::before, &::after {
+    content: "";
+    flex: 1;
+    height: 0.8125rem;
+    background: repeating-linear-gradient(var(--macintosh-mono-ink) 0 1px, transparent 1px 2px);
+  }
+}
+body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-window-content { padding: 0.85rem; }
+body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-window-actions { margin-block-start: 0.75rem; text-align: end; }
+body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-wide-window { grid-column: 1 / -1; }
+body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-side-window .macintosh-mono-window-content { padding: 1rem; }
+body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-side-window { outline: 1px solid var(--macintosh-mono-ink); outline-offset: -4px; }
+body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-primary-window { border-radius: 0.25rem 0.25rem 0 0; }
+
+/* lib/active_admin/themes/recipes/macintosh_mono/components/data.css */
+body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-data-region {
+  overflow-x: auto;
+  border: 1px solid var(--macintosh-mono-ink);
+  background: var(--macintosh-mono-paper);
+}
+body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-data-table {
+  width: 100%;
+  min-width: 30rem;
+  border-collapse: collapse;
+  text-align: start;
+  font-size: 0.875rem;
+  & caption { padding: 0.35rem; font-size: 0.8125rem; }
+  & th, & td { padding: 0.28rem 0.5rem; text-align: start; }
+  & thead { background: var(--macintosh-mono-face); border-block: 1px solid var(--macintosh-mono-ink); }
+  & thead th + th { border-left: 1px solid var(--macintosh-mono-edge); }
+  & tbody tr:focus-within, & tbody tr:hover { background: var(--macintosh-mono-selected); color: var(--macintosh-mono-highlight); }
+}
+body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-status { font-size: 0.8125rem; padding-bottom: 0.5rem; }
+body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-status-tag { border: 1px solid currentColor; padding-inline: 0.35rem; }
+
+/* lib/active_admin/themes/recipes/macintosh_mono/components/forms.css */
+body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-form {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+  & label { font-weight: 650; }
+  & select, & input:not([type="submit"]) {
+    min-width: 0;
+    width: 100%;
+    background: var(--macintosh-mono-paper);
+    color: var(--macintosh-mono-ink);
+    border: 1px solid var(--macintosh-mono-ink);
+    padding: 0.4rem;
+    appearance: auto;
+  }
+}
+body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-help { font-size: 0.8125rem; }
+body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-actions { display: flex; flex-wrap: wrap; justify-content: end; gap: 1rem; padding: 0.5rem; }
+body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-actions :is(.macintosh-mono-primary-action, .macintosh-mono-secondary-action) {
+  display: inline-grid;
+  place-items: center;
+  background: var(--macintosh-mono-face);
+  color: var(--macintosh-mono-ink);
+  cursor: pointer;
+  border: 1px solid var(--macintosh-mono-ink);
+  border-radius: 0.55rem;
+  padding: 0.35rem 1rem;
+  text-decoration: none;
+}
+body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-actions .macintosh-mono-primary-action { box-shadow: 0 0 0 2px var(--macintosh-mono-paper), 0 0 0 5px var(--macintosh-mono-ink); }
+body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-actions :is(a, input):active { color: var(--macintosh-mono-highlight); background: var(--macintosh-mono-selected); }
+
+/* lib/active_admin/themes/recipes/macintosh_mono/surfaces/workspace.css */
+body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 29%);
+  align-items: start;
+  gap: 1.25rem;
+  padding: 0 1.25rem 1.25rem;
+}
+body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-footer { border-block: 1px solid var(--macintosh-mono-ink) 0; }
+
+/* lib/active_admin/themes/recipes/macintosh_mono/hardening/responsive.css */
+@media (max-width: 64rem) {
+  body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-workspace-grid { grid-template-columns: minmax(0, 1fr); padding-inline: 0.6rem; }
+  body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-launcher-group { justify-content: center; }
+}
+@media (pointer: coarse) {
+  body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-workspace :is(.macintosh-mono-actions > *, .macintosh-mono-navigation a, select, summary) { min-height: 44px; }
+}
+
+/* lib/active_admin/themes/recipes/macintosh_mono/hardening/preferences.css */
+@media (prefers-reduced-motion: reduce) {
+  body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-workspace * { transition: none; animation: none; scroll-behavior: auto; }
+}
+@media (forced-colors: active) {
+  body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-workspace { background: Canvas; color: CanvasText; }
+  body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-workspace :focus-visible { outline: 3px solid Highlight; }
+  body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-data-table tbody tr:focus-within { outline: 2px solid Highlight; }
+  body[data-activeadmin-theme="macintosh_mono"] .macintosh-mono-actions .macintosh-mono-primary-action { border: 3px double ButtonText; }
+}
