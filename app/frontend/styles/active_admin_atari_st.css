@@ -1,0 +1,276 @@
+/* lib/active_admin/themes/recipes/atari_st/foundation/tokens.css */
+body[data-activeadmin-theme="atari_st"] {
+  --atari-st-desk: #00864b;
+  --atari-st-ink: #080c0a;
+  --atari-st-edge: #000;
+  --atari-st-paper: #fff;
+  --atari-st-band: #e3e8e2;
+  --atari-st-select: #0c291e;
+  --atari-st-focus: #1829be;
+  --atari-st-type: ui-monospace, "Courier New", monospace;
+}
+
+/* lib/active_admin/themes/recipes/atari_st/foundation/base.css */
+body[data-activeadmin-theme="atari_st"] .atari-st-workspace {
+  color-scheme: light;
+  background: var(--atari-st-desk);
+  color: var(--atari-st-ink);
+  font: 0.9375rem/1.4 var(--atari-st-type);
+  border: 2px solid var(--atari-st-edge);
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+
+  & a { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+  & :is(a, input, button, select, summary, [tabindex]):focus-visible {
+    outline: 3px solid var(--atari-st-focus);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px var(--atari-st-paper);
+  }
+  & ::selection { background: var(--atari-st-select); color: white; }
+}
+
+/* lib/active_admin/themes/recipes/atari_st/components/navigation.css */
+body[data-activeadmin-theme="atari_st"] .atari-st-screen-header,
+body[data-activeadmin-theme="atari_st"] .atari-st-footer,
+body[data-activeadmin-theme="atari_st"] .atari-st-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.875rem;
+  background: var(--atari-st-paper);
+}
+body[data-activeadmin-theme="atari_st"] .atari-st-screen-header { border-block-end: 1px solid var(--atari-st-edge); }
+body[data-activeadmin-theme="atari_st"] .atari-st-footer { border-block-start: 1px solid var(--atari-st-edge); }
+body[data-activeadmin-theme="atari_st"] .atari-st-navigation {
+  border-block-end: 2px solid var(--atari-st-edge);
+  justify-content: start;
+  padding-block: 0;
+  gap: 0;
+
+  & a { display: grid; align-items: center; padding: 0.3rem 0.8rem; font-weight: 700; text-decoration: none; }
+  & a:is(:hover, :focus-visible) { background: var(--atari-st-ink); color: var(--atari-st-paper); }
+}
+
+body[data-activeadmin-theme="atari_st"] .atari-st-screen-header { background: var(--atari-st-ink); color: var(--atari-st-paper); }
+body[data-activeadmin-theme="atari_st"] .atari-st-footer { background: var(--atari-st-band); }
+
+/* lib/active_admin/themes/recipes/atari_st/components/launchers.css */
+body[data-activeadmin-theme="atari_st"] .atari-st-launcher-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  padding-block: 0.4rem;
+  & p { color: white; text-align: center; font-size: 0.8rem; font-weight: bold; }
+}
+body[data-activeadmin-theme="atari_st"] .atari-st-launcher {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  & span { padding: 0.05rem 0.25rem; background: var(--atari-st-paper); }
+  & .atari-st-launcher-art {
+    position: relative;
+    display: block;
+    width: 2.75rem;
+    height: 2.25rem;
+    border: 2px solid var(--atari-st-ink);
+    box-shadow: 2px 2px var(--atari-st-ink);
+  }
+  & .atari-st-launcher-art::before,
+  & .atari-st-launcher-art::after { content: ""; position: absolute; }
+}
+
+body[data-activeadmin-theme="atari_st"] .atari-st-launcher .atari-st-launcher-art {
+  background: linear-gradient(135deg, white 0 70%, var(--atari-st-band) 70%);
+  &::before { inset: 12% 10% 40%; background: white; border: 2px solid; }
+  &::after { bottom: 3px; right: 4px; width: 6px; height: 4px; background: currentColor; }
+}
+body[data-activeadmin-theme="atari_st"] .atari-st-launcher:nth-child(2) .atari-st-launcher-art {
+  height: 1.8rem;
+  &::before { inset: -0.5rem auto auto -2px; width: 50%; height: 0.5rem; border-bottom: 0; }
+  &::after { display: none; }
+}
+body[data-activeadmin-theme="atari_st"] .atari-st-launcher-group p { background: var(--atari-st-ink); padding: 0.2rem; }
+
+/* lib/active_admin/themes/recipes/atari_st/components/windows.css */
+body[data-activeadmin-theme="atari_st"] .atari-st-window {
+  min-width: 0;
+  background: var(--atari-st-paper);
+  border: 2px solid var(--atari-st-edge);
+  box-shadow: 4px 4px var(--atari-st-edge);
+}
+body[data-activeadmin-theme="atari_st"] .atari-st-window-header {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  border-bottom: 1px solid var(--atari-st-ink);
+  padding: 0.25rem 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+  &::before, &::after { content: ""; }
+}
+body[data-activeadmin-theme="atari_st"] .atari-st-window-content { padding: 0.8rem; }
+body[data-activeadmin-theme="atari_st"] .atari-st-window-actions { margin-block-start: 0.75rem; font-size: 0.875rem; }
+body[data-activeadmin-theme="atari_st"] .atari-st-wide-window { grid-column: 1 / -1; }
+body[data-activeadmin-theme="atari_st"] .atari-st-side-window .atari-st-window-content { padding: 1rem; }
+
+body[data-activeadmin-theme="atari_st"] .atari-st-window-header {
+  justify-content: space-between;
+  &::before, &::after { width: 0.8rem; height: 0.8rem; border: 2px solid; flex-shrink: 0; }
+  &::after { transform: rotate(45deg); }
+}
+body[data-activeadmin-theme="atari_st"] .atari-st-primary-window {
+  box-shadow: 2px 2px var(--atari-st-ink);
+  & .atari-st-window-header { background: var(--atari-st-ink); color: white; }
+  & .atari-st-window-content {
+    padding-inline-end: 1.5rem;
+    background: repeating-conic-gradient(black 0 25%, white 0 50%) right / 2px 2px repeat-y;
+    border-inline-end: 0.55rem double var(--atari-st-ink);
+  }
+}
+body[data-activeadmin-theme="atari_st"] .atari-st-side-window { margin-block-start: 1.6rem; border: 4px double; }
+body[data-activeadmin-theme="atari_st"] .atari-st-wide-window .atari-st-window-header { background: var(--atari-st-band); }
+
+/* lib/active_admin/themes/recipes/atari_st/components/data.css */
+body[data-activeadmin-theme="atari_st"] .atari-st-data-region {
+  overflow-x: auto;
+  border-block: 1px solid var(--atari-st-edge);
+  scrollbar-color: var(--atari-st-ink) var(--atari-st-paper);
+}
+body[data-activeadmin-theme="atari_st"] .atari-st-data-table {
+  width: 100%;
+  min-width: 31rem;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.875rem;
+  & caption { padding: 0.4rem; text-align: start; }
+  & th, & td { padding: 0.38rem 0.55rem; text-align: start; }
+  & thead { background: var(--atari-st-band); border-block: 1px solid var(--atari-st-edge); }
+  & tbody tr:is(:hover, :focus-within) { color: white; background: var(--atari-st-select); }
+  & tbody th a { display: inline-block; }
+}
+body[data-activeadmin-theme="atari_st"] .atari-st-status { padding: 0 0 0.45rem; font-size: 0.875rem; }
+body[data-activeadmin-theme="atari_st"] .atari-st-status-tag { font-size: 0.8125rem; font-weight: bold; }
+
+body[data-activeadmin-theme="atari_st"] .atari-st-data-table {
+  & thead th { text-transform: uppercase; letter-spacing: 0.06em; }
+  & thead th + th { border-inline-start: 1px solid; }
+  & tbody tr + tr { border-block-start: 1px dotted; }
+}
+body[data-activeadmin-theme="atari_st"] .atari-st-status-tag { text-transform: uppercase; }
+body[data-activeadmin-theme="atari_st"] .atari-st-status { font-variant-numeric: tabular-nums; }
+
+/* lib/active_admin/themes/recipes/atari_st/components/forms.css */
+body[data-activeadmin-theme="atari_st"] .atari-st-form {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+  & label { font-weight: 700; }
+  & select, & input:not([type="submit"]) {
+    min-width: 0;
+    width: 100%;
+    background: var(--atari-st-paper);
+    color: var(--atari-st-ink);
+    border: 1px solid;
+    border-radius: 0;
+    padding: 0.45rem;
+    appearance: auto;
+  }
+}
+body[data-activeadmin-theme="atari_st"] .atari-st-help { font-size: 0.8125rem; }
+body[data-activeadmin-theme="atari_st"] .atari-st-actions { display: flex; flex-wrap: wrap; justify-content: end; gap: 0.9rem; padding: 0.5rem 0; }
+body[data-activeadmin-theme="atari_st"] .atari-st-actions :is(.atari-st-primary-action, .atari-st-secondary-action) {
+  display: inline-grid;
+  place-items: center;
+  background: var(--atari-st-paper);
+  color: var(--atari-st-ink);
+  cursor: pointer;
+  border: 1px solid;
+  border-radius: 0;
+  font-weight: bold;
+  padding: 0.35rem 0.85rem;
+  text-decoration: none;
+}
+body[data-activeadmin-theme="atari_st"] .atari-st-actions .atari-st-primary-action {
+  background: var(--atari-st-band);
+  border: 2px solid;
+  box-shadow: 2px 2px var(--atari-st-edge);
+}
+body[data-activeadmin-theme="atari_st"] .atari-st-actions :is(a, input):is(:active, :focus-visible) {
+  color: white;
+  background: var(--atari-st-select);
+}
+
+body[data-activeadmin-theme="atari_st"] .atari-st-actions .atari-st-primary-action { border: 4px double; box-shadow: none; }
+body[data-activeadmin-theme="atari_st"] .atari-st-form select { border-block-width: 2px; }
+
+/* lib/active_admin/themes/recipes/atari_st/surfaces/workspace.css */
+body[data-activeadmin-theme="atari_st"] .atari-st-workspace > div {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  padding: 1.5rem 1.25rem 0;
+}
+body[data-activeadmin-theme="atari_st"] .atari-st-launcher-group { grid-column: 1; grid-row: 1; }
+body[data-activeadmin-theme="atari_st"] .atari-st-workspace-grid {
+  min-width: 0;
+  grid-column: 2;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, 28%);
+  gap: 1.25rem;
+  align-items: start;
+}
+body[data-activeadmin-theme="atari_st"] .atari-st-footer {
+  grid-column: 1 / -1;
+  margin-inline: -1.25rem;
+  border-block-start: 1px solid var(--atari-st-edge);
+  border-block-end: 0;
+}
+
+/* lib/active_admin/themes/recipes/atari_st/hardening/responsive.css */
+@container (max-width: 58rem) {
+  body[data-activeadmin-theme="atari_st"] .atari-st-workspace-grid { grid-template-columns: minmax(0, 1fr); }
+  body[data-activeadmin-theme="atari_st"] .atari-st-side-window { margin-block-start: 0; }
+}
+@container (max-width: 42rem) {
+  body[data-activeadmin-theme="atari_st"] .atari-st-workspace > div { grid-template-columns: minmax(0, 1fr); padding: 0.8rem 0.75rem 0; gap: 0.8rem; }
+  body[data-activeadmin-theme="atari_st"] .atari-st-workspace-grid { grid-area: auto; }
+  body[data-activeadmin-theme="atari_st"] .atari-st-launcher-group {
+    grid-area: auto;
+    flex-flow: row wrap;
+    justify-content: center;
+    gap: 0.8rem;
+    & p { width: 100%; }
+  }
+  body[data-activeadmin-theme="atari_st"] .atari-st-footer { margin-inline: -0.75rem; }
+}
+@media (pointer: coarse) {
+  body[data-activeadmin-theme="atari_st"] .atari-st-workspace :is(.atari-st-actions > *, .atari-st-navigation a, select, summary) { min-height: 44px; }
+}
+
+/* lib/active_admin/themes/recipes/atari_st/hardening/preferences.css */
+@media (prefers-reduced-motion: reduce) {
+  body[data-activeadmin-theme="atari_st"] .atari-st-workspace * { transition: none; animation: none; scroll-behavior: auto; }
+}
+@media (forced-colors: active) {
+  body[data-activeadmin-theme="atari_st"] .atari-st-workspace {
+    --atari-st-ink: CanvasText;
+    --atari-st-edge: CanvasText;
+    --atari-st-focus: Highlight;
+    --atari-st-select: Highlight;
+    --atari-st-paper: Canvas;
+    --atari-st-desk: Canvas;
+    --atari-st-band: ButtonFace;
+    background: Canvas;
+    color: CanvasText;
+  }
+  body[data-activeadmin-theme="atari_st"] .atari-st-data-table tbody tr:focus-within { outline: 2px solid Highlight; outline-offset: -2px; }
+  body[data-activeadmin-theme="atari_st"] .atari-st-actions .atari-st-primary-action { border: 3px double ButtonText; }
+}
