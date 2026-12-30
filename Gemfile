@@ -6,8 +6,7 @@ source "https://rubygems.org"
 gem "abbu", "0.9.0", git: "https://github.com/scarver2/abbu.git",
     ref: "77eaedaeb0e5d328957c53df7dd5d04134cd4ffa"
 gem "activeadmin", "4.0.0.beta24"
-gem "activeadmin-react", "0.2.0", git: "https://github.com/scarver2/activeadmin-react.git",
-    ref: "40ac735f8307152bedafd06101cedbc0f93b1130", require: false
+gem "activeadmin-react", "0.4.0", require: false
 gem "activeadmin-themes", "0.2.0",
     git: "https://github.com/scarver2/activeadmin-themes.git",
     ref: "d7d7c3a42dafd0f37e7e841c087107ea92772021",
@@ -19,9 +18,9 @@ gem "image_processing", "~> 2.2"
 gem "ruby-vips"
 gem "jbuilder"
 gem "kamal", require: false
-gem "noticed", "3.0.0"
+gem "noticed", "3.1.0"
 gem "paper_trail", "17.0.0"
-gem "paper_trail_diff", "0.12.0"
+gem "paper_trail_diff", "0.13.1"
 gem "propshaft"
 gem "puma", ">= 5.0"
 gem "rails", "8.1.4.1"

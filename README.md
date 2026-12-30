@@ -24,7 +24,7 @@ primitive belongs in the gem.
 ## Foundation stack
 
 - Ruby 4.1.0, Rails 8.1.4.1, and ActiveAdmin 4.0.0.beta24
-- `activeadmin-react 0.2.0`, pinned to accepted upstream source until that release is published, with optional local sibling source override
+- `activeadmin-react 0.4.0` from RubyGems, with an optional local checkout for development
 - `activeadmin-themes 0.1.0.pre`, pinned to its reviewed source contract and installed as an application-owned V3 recipe
 - A per-administrator V3 Classic / Texas Bluebonnet switcher that shares semantic tokens with representative React islands
 - SQLite with Solid Queue, Solid Cache, and Solid Cable

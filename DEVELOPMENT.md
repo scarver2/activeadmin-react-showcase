@@ -18,10 +18,11 @@ SQLite requires no separate service container.
 
 ## Local gem dogfooding
 
-When `../activeadmin-react/lib` exists, project commands export that directory as
-`ACTIVEADMIN_REACT_PATH`. Both the Ruby initializer and Vite alias then load the
-sibling checkout. Set the variable explicitly for another checkout, or unset it
-to verify the locked `0.2.0` source revision.
+When `../activeadmin-react/lib` exists, commands that source `bin/_lib.sh` default
+`ACTIVEADMIN_REACT_PATH` to the sibling checkout. The Ruby initializer and Vite
+alias both use that path. To verify the locked 0.4.0 RubyGems release, bypass
+the wrapper and run `env -u ACTIVEADMIN_REACT_PATH mise exec -- bundle exec rspec`
+and `env -u ACTIVEADMIN_REACT_PATH mise exec -- npm run check`.
 
 Keep the sibling checkout on an intentionally reviewed revision. The showcase
 never rewrites or checks out that repository automatically.

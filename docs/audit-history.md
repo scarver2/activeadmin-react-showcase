@@ -8,7 +8,7 @@ The page shows deterministic synthetic PaperTrail versions, actors, timestamps, 
 
 ## Ruby
 
-PaperTrail 17 records immutable provenance. `paper_trail_diff` 0.12.0 compares a selected historical endpoint with the current record and returns structured immutable values. Actual restoration is deliberately absent until a separately authorized Rails command owns it.
+PaperTrail 17 records immutable provenance. `paper_trail_diff` 0.13.1 compares a selected historical endpoint with the current record and returns structured immutable values. Actual restoration is deliberately absent until a separately authorized Rails command owns it.
 
 ## JavaScript
 
