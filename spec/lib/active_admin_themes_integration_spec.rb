@@ -139,6 +139,32 @@ RSpec.describe "ActiveAdmin Themes integration" do
       .to eq(ActiveAdmin::Themes::Recipes::HaikuBeta6.source)
   end
 
+  it "keeps the committed Macintosh Color recipe identical to the pinned gem source" do
+    recipe = ActiveAdmin::Themes::Recipe.new(
+      root: Rails.root.to_s,
+      entrypoint: "app/frontend/styles/active_admin.css",
+      key: :macintosh_color,
+      active_admin_version: ActiveAdmin::VERSION
+    )
+
+    expect(recipe.status).to eq(:identical)
+    expect(Rails.root.join("app/frontend/styles/active_admin_macintosh_color.css").binread)
+      .to eq(ActiveAdmin::Themes::Recipes::MacintoshColor.source)
+  end
+
+  it "keeps the committed Macintosh Mono recipe identical to the pinned gem source" do
+    recipe = ActiveAdmin::Themes::Recipe.new(
+      root: Rails.root.to_s,
+      entrypoint: "app/frontend/styles/active_admin.css",
+      key: :macintosh_mono,
+      active_admin_version: ActiveAdmin::VERSION
+    )
+
+    expect(recipe.status).to eq(:identical)
+    expect(Rails.root.join("app/frontend/styles/active_admin_macintosh_mono.css").binread)
+      .to eq(ActiveAdmin::Themes::Recipes::MacintoshMono.source)
+  end
+
   it "keeps Haiku beta6 presentation entirely gem-owned" do
     entrypoint = Rails.root.join("app/frontend/styles/active_admin.css").read
 
