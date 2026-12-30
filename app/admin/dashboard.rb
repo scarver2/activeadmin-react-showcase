@@ -25,11 +25,11 @@ ActiveAdmin.register_page "Dashboard" do
       },
       fallback: lambda {
         safe_join([
-          content_tag(:p, "All dashboard workspaces remain available without JavaScript."),
+          tag.p("All dashboard workspaces remain available without JavaScript."),
           *Showcase::WorkspaceCatalog.groups.map do |group|
-            content_tag(:section) do
-              safe_join([ content_tag(:h2, group.fetch(:label)), content_tag(:p, group.fetch(:state)), content_tag(:ul) do
-                safe_join(group.fetch(:tools).map { |tool| content_tag(:li, link_to(tool.fetch(:label), tool.fetch(:url))) })
+            tag.section do
+              safe_join([ tag.h2(group.fetch(:label)), tag.p(group.fetch(:state)), tag.ul do
+                safe_join(group.fetch(:tools).map { |tool| tag.li(link_to(tool.fetch(:label), tool.fetch(:url))) })
               end ])
             end
           end

@@ -7,12 +7,16 @@ module Admin
 
     def move
       item = Workflow::Move.call(
+        # The board is shared by all authenticated administrators.
+        # nosemgrep: check-unscoped-find
         item: WorkflowItem.find(params[:id]),
         state: params[:state],
         position: params[:position]
       )
 
       respond_to do |format|
+        # Rails generates the local admin path.
+        # nosemgrep: avoid-redirect
         format.html { redirect_to admin_kanban_workflow_path, notice: "#{item.title} moved." }
         format.json { render json: { items: serialized_items } }
       end

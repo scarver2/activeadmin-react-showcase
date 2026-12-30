@@ -38,7 +38,7 @@ ActiveAdmin.register CkeditorArticle do
       row :body_html do |article|
         div class: "ckeditor-preview prose max-w-none", data: { testid: "ckeditor-preview" } do
           # CkeditorArticle stores only markup normalized by the server allowlist.
-          text_node article.body_html.html_safe # rubocop:disable Rails/OutputSafety
+          text_node sanitize(article.body_html, tags: Showcase::CkeditorDocument::ALLOWED_TAGS, attributes: Showcase::CkeditorDocument::ALLOWED_ATTRIBUTES)
         end
       end
       row :created_at

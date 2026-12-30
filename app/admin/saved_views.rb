@@ -11,6 +11,8 @@ ActiveAdmin.register SavedView do
 
   collection_action :default_workspace, method: :get do
     selected = current_admin_user.saved_views.find_by(default_view: true)
+    # Rails generates the local admin path.
+    # nosemgrep: avoid-redirect
     redirect_to selected ? admin_saved_view_path(selected) : admin_saved_views_path
   end
 
@@ -49,6 +51,8 @@ ActiveAdmin.register SavedView do
   member_action :duplicate, method: :post do
     copy = current_admin_user.saved_views.new(name: "#{resource.name.first(60)} copy #{SecureRandom.hex(4)}", definition: resource.definition.deep_dup)
     copy.save!
+    # Rails generates the local admin path.
+    # nosemgrep: avoid-redirect
     redirect_to edit_admin_saved_view_path(copy), notice: "Personal copy created."
   end
 

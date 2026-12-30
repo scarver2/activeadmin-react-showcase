@@ -6,7 +6,11 @@ ActiveAdmin.register_page "Reversible Actions" do
 
   page_action :change, method: :post do
     receipt = Showcase::ReversibleRegions.change(admin_user: current_admin_user,
+      # Authenticated admins share the synthetic account catalog.
+      # nosemgrep: check-unscoped-find
       account: Account.find(params[:account_id]), value: params[:region], request_key: params[:request_key], expected_version: params[:lock_version])
+    # Rails generates the local admin path.
+    # nosemgrep: avoid-redirect
     redirect_to admin_reversible_actions_path(receipt: receipt.id, anchor: "receipts"), notice: "Region changed. Undo is available for 30 seconds."
   rescue Showcase::ReversibleRegions::Rejected => error
     redirect_to admin_reversible_actions_path, alert: error.message
@@ -14,6 +18,8 @@ ActiveAdmin.register_page "Reversible Actions" do
 
   page_action :undo, method: :post do
     receipt = Showcase::ReversibleRegions.undo(admin_user: current_admin_user, id: params[:receipt_id])
+    # Rails generates the local admin path.
+    # nosemgrep: avoid-redirect
     redirect_to admin_reversible_actions_path(receipt: receipt.id, anchor: "receipts"), notice: "Undo recorded. The original region is restored."
   rescue Showcase::ReversibleRegions::Rejected => error
     redirect_to admin_reversible_actions_path, alert: error.message

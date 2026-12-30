@@ -6,6 +6,8 @@ module Admin
     before_action :authenticate_admin_user!
 
     def update
+      # Assets are shared. ImageEditor::Save receives the signed-in admin.
+      # nosemgrep: check-unscoped-find
       asset = ShowcaseAsset.find(params[:id])
       annotation = ImageEditor::Save.call(admin_user: current_admin_user, asset:, attributes: annotation_params)
       render json: serialized(annotation)

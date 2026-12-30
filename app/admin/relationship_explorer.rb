@@ -23,11 +23,11 @@ ActiveAdmin.register_page "Relationship Explorer" do
       props: { endpoint: admin_relationship_explorer_accounts_path },
       fallback: lambda {
         safe_join([
-          content_tag(:p, "Account and contact relationships remain navigable without JavaScript."),
-          content_tag(:ul) do
+          tag.p("Account and contact relationships remain navigable without JavaScript."),
+          tag.ul do
             safe_join(accounts.map do |account|
               names = account.contacts.sort_by(&:last_name).map(&:full_name).join(", ")
-              content_tag(:li, safe_join([ link_to(account.name, admin_account_path(account)), ": #{names}" ]))
+              tag.li(safe_join([ link_to(account.name, admin_account_path(account)), ": #{names}" ]))
             end)
           end,
           link_to("Browse all Rails-owned contacts", admin_contacts_path)

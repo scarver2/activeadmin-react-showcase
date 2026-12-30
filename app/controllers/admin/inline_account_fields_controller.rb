@@ -6,6 +6,8 @@ module Admin
     before_action :authenticate_admin_user!
 
     def update
+      # Accounts are shared. InlineEditing::Update authorizes the field change.
+      # nosemgrep: check-unscoped-find
       account = Account.find(params[:id])
       InlineEditing::Update.call(
         admin_user: current_admin_user, account:, field: params.require(:field), value: params.require(:value),

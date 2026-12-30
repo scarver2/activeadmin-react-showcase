@@ -24,9 +24,9 @@ ActiveAdmin.register_page "Operator Chat" do
       },
       fallback: lambda {
         safe_join([
-          content_tag(:p, "Messages remain readable and commands remain available without JavaScript."),
-          content_tag(:ul) do
-            safe_join(messages.map { |message| content_tag(:li, "#{message.author.display_name}: #{message.body}") })
+          tag.p("Messages remain readable and commands remain available without JavaScript."),
+          tag.ul do
+            safe_join(messages.map { |message| tag.li("#{message.author.display_name}: #{message.body}") })
           end,
           form_with(url: routes.admin_operator_chat_messages_path(room.public_id), method: :post) do |form|
             safe_join([ form.label(:body, "Message"), form.text_field(:body, maxlength: 500), form.submit("Send message") ])

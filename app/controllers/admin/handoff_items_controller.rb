@@ -7,6 +7,8 @@ module Admin
 
     def create
       item = current_admin_user.handoff_items.create!(title: "Synthetic dispatch checklist")
+      # Rails generates the local admin path.
+      # nosemgrep: avoid-redirect
       redirect_to admin_work_handoff_path(item: item.public_id)
     end
 
@@ -14,6 +16,8 @@ module Admin
       item = current_admin_user.handoff_items.find_by!(public_id: params[:public_id])
       Handoffs::Transition.call(item:, admin_user: current_admin_user, action: params[:action_name],
                                command_id: params[:command_id], version: params[:version])
+      # Rails generates the local admin path.
+      # nosemgrep: avoid-redirect
       redirect_to admin_work_handoff_path(item: item.public_id), notice: "Work state saved."
     rescue Handoffs::Transition::Conflict => error
       render html: helpers.safe_join([

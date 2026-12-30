@@ -19,6 +19,8 @@ module Admin
     end
 
     def destroy
+      # Authenticated admins manage one shared synthetic asset library.
+      # nosemgrep: check-unscoped-find
       asset = ShowcaseAsset.find(params[:id])
       asset.file.purge
       asset.destroy!
