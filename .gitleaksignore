@@ -1,0 +1,3 @@
+# .gitleaksignore
+# Reviewed by Codex. Devise generated a commented example. The app uses Rails secret_key_base.
+5d1abec91483e86fc99d3fa8433642a1004a9717:config/initializers/devise.rb:generic-api-key:18
