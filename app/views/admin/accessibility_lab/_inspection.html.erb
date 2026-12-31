@@ -1,0 +1,17 @@
+<%# app/views/admin/accessibility_lab/_inspection.html.erb %>
+<details class="mb-4" open>
+  <summary class="cursor-pointer py-3 font-semibold">Keyboard exercise</summary>
+  <p>Toggle this disclosure with Enter or Space. Submit the blank field, then type a name and submit again. Check the field description and status in the accessibility tree.</p>
+</details>
+<% invalid = params.key?(:example) && params[:example].blank? %>
+<%= form_with url: admin_accessibility_lab_path, method: :get, class: "grid gap-2 max-w-md" do |form| %>
+  <%= form.label :example, "Example name" %>
+  <%= form.text_field :example, maxlength: 32, class: "rounded border p-3", aria: { invalid: invalid.to_s, describedby: invalid ? "name-error" : "name-hint" } %>
+  <% if invalid %>
+    <p role="alert" id="name-error">Enter a sample name before continuing.</p>
+  <% else %>
+    <p id="name-hint">Use fictional data only.</p>
+  <% end %>
+  <%= form.submit "Check example", class: "min-h-11 rounded border px-4 py-3 font-semibold" %>
+  <p role="status"><%= "Example accepted." if params[:example].present? %></p>
+<% end %>
