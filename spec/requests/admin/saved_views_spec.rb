@@ -70,7 +70,16 @@ RSpec.describe "Personal saved workspaces" do
     get admin_saved_view_path(view)
     expect(response.body).to include("Repair view definition")
     get edit_admin_saved_view_path(view)
-    expect(response).to have_http_status(:ok)
+    redirect_path = URI.parse(response.location.to_s).path
+    known_destinations = {
+      new_admin_user_session_path => "admin login",
+      admin_saved_views_path => "workspace index",
+      admin_saved_view_path(view) => "workspace show",
+      edit_admin_saved_view_path(view) => "workspace edit",
+      root_path => "root"
+    }
+    destination = response.redirect? ? known_destinations.fetch(redirect_path, "other (redacted)") : "not a redirect"
+    expect(response).to have_http_status(:ok), "Expected repair edit HTTP 200; got #{response.status}, redirect category: #{destination}"
     patch admin_saved_view_path(view), params: { saved_view: { definition: definition.merge("sort" => "secret") } }
     expect(response).to have_http_status(:unprocessable_content)
   end
