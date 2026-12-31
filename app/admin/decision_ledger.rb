@@ -40,7 +40,7 @@ ActiveAdmin.register_page "Decision Ledger" do
     ledger = assigns.fetch(:ledger)
     panel "Why is the system this way?" do
       react_component "DecisionIndex", props: { rows: ledger.order(id: :desc).pluck(:id, :title, :state, :implementation) },
-                      fallback: -> { para "Browse the complete record below." }
+                      fallback: -> { tag.p("Browse the complete record below.") }
     end
     render partial: "admin/decision_ledger/ledger", locals: { ledger: ledger }
   end

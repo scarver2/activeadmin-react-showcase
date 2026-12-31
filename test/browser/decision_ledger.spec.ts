@@ -11,6 +11,7 @@ for (const javaScriptEnabled of [true, false]) {
       await page.getByRole("button", { name: "Sign In" }).click()
       await expect(page).toHaveURL(/\/admin$/)
       await page.goto("/admin/decision_ledger")
+      if (!javaScriptEnabled) await expect(page.getByText("Browse the complete record below", { exact: false })).toHaveCount(1)
       const title = "Use queues " + Date.now()
       for (const field of ["Title", "Context", "Direction", "Alternatives", "Consequences", "Invariants", "Evidence", "Implementation", "Tests", "Documentation"]) {
         await page.getByLabel(field, { exact: true }).fill(field === "Title" ? title : "Example")
