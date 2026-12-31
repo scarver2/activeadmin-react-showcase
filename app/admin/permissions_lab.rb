@@ -20,7 +20,8 @@ ActiveAdmin.register_page "Permissions Lab" do
     return head :bad_request unless %w[observer editor].include?(role)
 
     session[:permissions_lab] = { "owner" => current_admin_user.id, "role" => role }
-    redirect_to admin_permissions_lab_path, notice: "Acting as #{role} in this lab."
+    flash[:notice] = role == "editor" ? "Acting as editor in this lab." : "Acting as observer in this lab."
+    redirect_to admin_permissions_lab_path
   end
 
   page_action :sample, method: :post do
