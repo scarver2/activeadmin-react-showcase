@@ -1,0 +1,16 @@
+<%# app/views/admin/report_workbench/_report.html.erb %>
+<%= form_with url: admin_report_workbench_path, method: :get, class: "flex flex-wrap gap-4 items-center" do |form| %>
+  <% AccountReport::COLUMNS.each do |column| %>
+    <label><%= check_box_tag "fields[]", column, report.fields.include?(column), id: "field-#{column}" %> <%= column.humanize %></label>
+  <% end %>
+  <label>Region filter <%= form.select :region, Account::REGIONS, include_blank: "All", selected: report.region %></label>
+  <label>Sort by <%= form.select :ordering, AccountReport::COLUMNS, selected: report.ordering %></label>
+  <%= form.submit "Preview rows", class: "rounded border p-2" %>
+<% end %>
+<div class="my-4 overflow-auto">
+  <table><caption>Preview for export · <%= report.region.presence || "All regions" %></caption>
+    <thead><tr><% report.fields.each do |field| %><th scope="col"><%= field.humanize %></th><% end %></tr></thead>
+    <tbody><% report.rows(5).each do |row| %><tr><% row.each do |value| %><td class="p-2"><%= value %></td><% end %></tr><% end %></tbody>
+  </table>
+</div>
+<%= button_to "Export previewed columns", admin_report_workbench_generate_path, class: "rounded border p-3", params: { fields: report.fields, ordering: report.ordering, region: report.region, request_key: report.request_key } %>
