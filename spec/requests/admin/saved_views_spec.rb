@@ -14,6 +14,8 @@ RSpec.describe "Personal saved workspaces" do
     sign_in create(:admin_user)
     get admin_saved_view_path(view)
     expect(response).to have_http_status(:not_found)
+    get edit_admin_saved_view_path(view)
+    expect(response).to have_http_status(:not_found)
     patch admin_saved_view_path(view), params: { saved_view: { name: "Stolen" } }
     expect(response).to have_http_status(:not_found)
     post duplicate_admin_saved_view_path(view)
@@ -73,5 +75,25 @@ RSpec.describe "Personal saved workspaces" do
     expect(response).to have_http_status(:ok)
     patch admin_saved_view_path(view), params: { saved_view: { definition: definition.merge("sort" => "secret") } }
     expect(response).to have_http_status(:unprocessable_content)
+  end
+
+  it "keeps the owner signed in when a connection returns between the repair notice and edit" do
+    sign_in admin
+    expect(view.update_columns(definition: { "schema" => 99 })).to be(true)
+
+    # Simulate another checkout finishing just after Rails releases the request lease.
+    pool = ActiveRecord::Base.connection_pool
+    connection = pool.checkout
+    begin
+      get admin_saved_view_path(view)
+      assert_select "a[href=?]", edit_admin_saved_view_path(view), text: "Repair view definition"
+    ensure
+      pool.checkin(connection)
+    end
+
+    get edit_admin_saved_view_path(view)
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include("SavedViewEditor", "Account view definition")
+    expect(view.reload.definition).to eq("schema" => 99)
   end
 end
