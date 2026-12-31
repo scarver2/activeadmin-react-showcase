@@ -36,6 +36,7 @@ import InlineFieldEditor from "../components/InlineFieldEditor"
 import KanbanWorkflow from "../components/KanbanWorkflow"
 import type { LexicalEditorProps } from "../components/LexicalEditor"
 import MasterDashboard from "../components/MasterDashboard"
+import type { LightwaveProps } from "../components/LightwaveViewer"
 import type { MaterialSphereStudioProps } from "../components/MaterialSphereStudio"
 import MessagePreviewCenter from "../components/MessagePreviewCenter"
 import NotificationBell from "../components/NotificationBell"
@@ -75,6 +76,10 @@ const AnalyticsDashboard = lazy(() => import("../components/AnalyticsDashboard")
 
 const CalendarScheduler = lazy(() => import("../components/CalendarScheduler"))
 const GeospatialExplorer = lazy(() => import("../components/GeospatialExplorer"))
+const LightwaveViewer = lazy(() => import("../components/LightwaveViewer"))
+function LazyLightwaveViewer(props: LightwaveProps) {
+  return <Suspense fallback={<p role="status">Loading mesh…</p>}><LightwaveViewer {...props} /></Suspense>
+}
 const MaterialSphereStudio = lazy(() => import("../components/MaterialSphereStudio"))
 const SocialGraphExplorer = lazy(() => import("../components/SocialGraphExplorer"))
 const ContextualRelationships = lazy(() => import("../components/ContextualRelationships"))
@@ -144,6 +149,7 @@ registerComponent("ImageAnnotationEditor", ImageAnnotationEditor)
 registerComponent("InlineFieldEditor", InlineFieldEditor)
 registerComponent("LexicalEditor", LexicalEditorIsland)
 registerComponent("MasterDashboard", MasterDashboard)
+registerComponent("LightwaveViewer", LazyLightwaveViewer)
 registerComponent("MaterialSphereStudio", LazyMaterialSphereStudio)
 registerComponent("MessagePreviewCenter", MessagePreviewCenter)
 registerComponent("KanbanWorkflow", KanbanWorkflow)
