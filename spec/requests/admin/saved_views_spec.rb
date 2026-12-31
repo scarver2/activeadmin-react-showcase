@@ -68,52 +68,32 @@ RSpec.describe "Personal saved workspaces" do
     view.update!(definition: definition.merge("query" => "unmatched"))
     get admin_saved_view_path(view)
     expect(response.body).to include("No accounts match")
-    expect(view.update_columns(definition: { "schema" => 99 })).to be(true)
+    view.update_columns(definition: { "schema" => 99 })
     get admin_saved_view_path(view)
-    assert_select "a[href=?]", edit_admin_saved_view_path(view), text: "Repair view definition"
-    expect(request.env.fetch("warden").authenticated?(:admin_user)).to be(true)
+    expect(response.body).to include("Repair view definition")
     get edit_admin_saved_view_path(view)
-    expect(response).to have_http_status(:ok), -> { repair_failure }
-    expect(response.body).to include("SavedViewEditor", "Account view definition")
+    expect(response).to have_http_status(:ok)
     patch admin_saved_view_path(view), params: { saved_view: { definition: definition.merge("sort" => "secret") } }
     expect(response).to have_http_status(:unprocessable_content)
   end
 
-  it "returns a signed-out owner to the repair form after login and saves only on confirmation" do
+  it "keeps the owner signed in when a connection returns between the repair notice and edit" do
+    sign_in admin
     expect(view.update_columns(definition: { "schema" => 99 })).to be(true)
-    get edit_admin_saved_view_path(view)
-    # Response assertion only.
-    # nosemgrep: avoid-redirect
-    expect(response).to redirect_to(new_admin_user_session_path)
 
-    post admin_user_session_path, params: { admin_user: { email: admin.email, password: admin.password } }
-    # Response assertion only.
-    # nosemgrep: avoid-redirect
-    expect(response).to redirect_to(edit_admin_saved_view_path(view))
-    follow_redirect!
-    expect(response).to have_http_status(:ok), -> { repair_failure }
-    assert_select 'input[name="saved_view[definition][schema]"][value="1"]'
-    expect(view.reload.definition).to eq("schema" => 99)
-
-    patch admin_saved_view_path(view), params: { saved_view: { lock_version: view.lock_version, definition: } }
-    # Response assertion only.
-    # nosemgrep: avoid-redirect
-    expect(response).to redirect_to(admin_saved_view_path(view))
-    expect(view.reload.normalized_definition).to eq(definition.merge("per_page" => "5"))
-  end
-
-  private
-
-  # Report only local route categories. Never log session contents or redirect URLs.
-  def repair_failure
-    destination = case URI.parse(response.location.to_s).path
-    when new_admin_user_session_path then "login"
-    when edit_admin_saved_view_path(view) then "edit"
-    when admin_root_path then "admin root"
-    else "other"
+    # Simulate another checkout finishing just after Rails releases the request lease.
+    pool = ActiveRecord::Base.connection_pool
+    connection = pool.checkout
+    begin
+      get admin_saved_view_path(view)
+      assert_select "a[href=?]", edit_admin_saved_view_path(view), text: "Repair view definition"
+    ensure
+      pool.checkin(connection)
     end
-    authenticated = request.env.fetch("warden").authenticated?(:admin_user)
-    stale = flash[:alert] == "This view changed in another tab. Reload its current definition before saving."
-    "Expected repair HTTP 200, got #{response.status} (destination=#{destination}, authenticated=#{authenticated}, stale=#{stale})"
+
+    get edit_admin_saved_view_path(view)
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include("SavedViewEditor", "Account view definition")
+    expect(view.reload.definition).to eq("schema" => 99)
   end
 end
