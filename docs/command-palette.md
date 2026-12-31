@@ -11,7 +11,7 @@ navigation, records, recent context, and permitted commands.
 ## Commands and Recent Context
 
 `Showcase::PaletteSearch` composes the existing eight-result query with up to five
-session-local recent references and ten currently permitted command candidates.
+session-local recent references and up to sixteen currently permitted command candidates.
 Navigation precedes records, preserving existing rank within each group. Recent
 context stores only bounded kind/ID references, is bound to the signed-in owner,
 and resolves labels and canonical destinations again on each read. Removed records
@@ -22,12 +22,22 @@ Following a result uses a Rails allowlisted redirect; arbitrary URLs/model names
 are rejected. Accounts and articles retain the established shared synthetic-data
 policy. Navigation does not confer command access.
 
-Two independent domain categories demonstrate the same presentation contract:
-cancel an owned queued/running operation, or dismiss an owned notification.
+Search for **Run account summary** to start a bounded demo. Choose **Review cancel**
+on a queued or running receipt or **Review retry** on a terminal one. The palette
+also supports dismissing an owned notification. Every confirmation gets a fresh
+request ID. Reposting a start or retry with the same ID reuses the operation for
+that owner and command. Confirming a fresh retry creates a linked operation.
+
+The Live Jobs URL carries the public operation ID. Its owner can reload even
+after the operation leaves the latest twenty. The snapshot and event list render
+on the server. The operation center adds live progress. If Cable is unavailable,
+use Refresh receipt to read durable state. No JavaScript is required to confirm,
+cancel, retry or view an earlier receipt.
+
 Every command navigates to an ordinary Rails confirmation form without mutating.
 Only an authenticated CSRF-protected POST with explicit confirmation invokes the
 existing domain service. Rails resolves ownership and availability again. A stale,
-completed, dismissed, unknown, or cross-owner command produces no new action and
+already cancelled, dismissed, unknown, or cross-owner command produces no new action and
 asks the user to search again. React never submits a mutation or supplies an
 arbitrary method, destination, or executable payload.
 
