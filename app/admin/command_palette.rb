@@ -7,10 +7,10 @@ ActiveAdmin.register_page "Command Palette" do
   page_action :execute, method: :post do
     raise ActionController::BadRequest, "Explicit confirmation required" unless params[:confirmed] == "yes"
 
-    destination = Showcase::PaletteCommands.new(admin_user: current_admin_user).execute(params[:command].to_s)
+    destination = Showcase::PaletteCommands.new(admin_user: current_admin_user).execute(params[:command].to_s, request_id: params[:request_id])
     # Server-selected destination restricted to this host.
     # nosemgrep: avoid-redirect
-    redirect_to destination, allow_other_host: false, notice: "Command completed."
+    redirect_to destination, allow_other_host: false, notice: params[:command].to_s.start_with?("dismiss:") ? "Command completed." : "Command accepted."
   rescue ActiveRecord::RecordNotFound
     redirect_to admin_command_palette_path, alert: "That command is no longer available. Search again."
   end
@@ -36,7 +36,7 @@ ActiveAdmin.register_page "Command Palette" do
           para "This changes your operation or notification. Ownership and availability are checked again when you confirm."
           text_node form_with(url: admin_command_palette_execute_path, method: :post) { |form|
             safe_join([ form.hidden_field(:command, value: command.fetch(:id)),
-                        form.hidden_field(:confirmed, value: "yes"), form.submit("Confirm command", class: "rounded border px-4 py-2 font-semibold") ])
+                        form.hidden_field(:request_id, value: SecureRandom.uuid), form.hidden_field(:confirmed, value: "yes"), form.submit("Confirm command", class: "rounded border px-4 py-2 font-semibold") ])
           }
           para link_to("Cancel without changes", admin_command_palette_path)
         rescue ActiveRecord::RecordNotFound
@@ -46,6 +46,8 @@ ActiveAdmin.register_page "Command Palette" do
     end
 
     panel "Demo" do
+      para link_to("Run account summary demo", admin_command_palette_path(command: "run:summary"))
+      para "Search for Run account summary in the palette. Confirm once, then bookmark the receipt to check progress, cancel or retry."
       para "Use Search Showcase in the header or press Command-K / Control-K. Search workspace pages, Accounts and Showcase Articles without exposing database authority to the browser."
       para "Search without a term for recent context and permitted commands. Commands open a confirmation form; selecting a result never mutates a record."
       para link_to("Jump to Ruby", "#ruby-guidance") + " · " +

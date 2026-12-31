@@ -4,8 +4,41 @@
 ActiveAdmin.register_page "Live Jobs" do
   menu label: "Live Jobs", parent: "Operations", priority: 1
 
+  controller do
+    before_action :load_receipt
+
+    private
+
+    def load_receipt
+      return if params[:operation_id].blank?
+
+      @receipt = current_admin_user.operations.find_by!(public_id: params[:operation_id].to_s)
+    end
+  end
+
   content title: "Live Jobs / Operations Center" do
     operations = current_admin_user.operations.recent_first.limit(20)
+
+    if assigns[:receipt]
+      selected = assigns.fetch(:receipt)
+      operations = [ selected ] + operations.where.not(id: selected.id).limit(19).to_a
+      panel "Command receipt" do
+        para selected.public_id
+        para "Snapshot · #{selected.state} · #{selected.progress}%"
+        if selected.retry_of_id
+          parent = current_admin_user.operations.find(selected.retry_of_id)
+          para link_to("Previous receipt", admin_live_jobs_path(operation_id: parent.public_id))
+        end
+        ol do
+          selected.events.each { |event| li "#{event.sequence} · #{event.state} · #{event.progress}% · #{event.message}" }
+        end
+        para selected.result if selected.result.present?
+        para selected.error if selected.error.present?
+        para link_to("Refresh receipt", admin_live_jobs_path(operation_id: selected.public_id))
+        action = selected.retryable? ? "retry" : "cancel"
+        para link_to("Review #{action}", admin_command_palette_path(command: "#{action}:#{selected.id}"))
+      end
+    end
 
     panel "Persistent work, live transport" do
       para "Solid Queue performs bounded work and SQLite preserves every lifecycle event. Solid Cable only transports state."
