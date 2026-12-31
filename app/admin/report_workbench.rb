@@ -43,7 +43,7 @@ ActiveAdmin.register_page "Report Workbench" do
       para "Preview five rows. Each job reads up to 500 current accounts. Ten exports per administrator per 15 minutes."
       react_component "ReportFields", props: { columns: AccountReport::COLUMNS, selected: report.fields,
                                                pending: jobs.where(state: %w[queued running]).count },
-                      fallback: -> { para "Choose fields below and refresh to check progress." }
+                      fallback: -> { tag.p("Choose fields below and refresh to check progress.") }
       render partial: "admin/report_workbench/report", locals: { report: report }
     end
     panel "Your exports" do

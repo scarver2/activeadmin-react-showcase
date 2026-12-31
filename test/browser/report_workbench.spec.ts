@@ -11,6 +11,7 @@ for (const javaScriptEnabled of [true, false]) {
       await page.getByRole("button", { name: "Sign In" }).click()
       await expect(page).toHaveURL(/\/admin$/)
       await page.goto("/admin/report_workbench")
+      if (!javaScriptEnabled) await expect(page.getByText("Choose fields below", { exact: false })).toHaveCount(1)
       await page.getByLabel("Plan", { exact: true }).uncheck()
       await page.getByText("Preview rows").click()
       await expect(page.getByRole("columnheader", { name: "Plan" })).toHaveCount(0)
