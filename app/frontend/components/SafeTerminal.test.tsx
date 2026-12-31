@@ -179,6 +179,86 @@ describe("SafeTerminal", () => {
     expect(screen.getByText("completed")).not.toBeNull()
   })
 
+  it("does not expose a terminal state on historical replay rows before the final output", async () => {
+    const { container } = render(<SafeTerminal commands={commands} createUrl="/admin/terminal_executions" executions={[queued]} />)
+    await waitFor(() => expect(cable.callbacks).toHaveLength(1))
+    const execution = container.querySelector('[data-execution-id="op-1"]')!
+
+    act(() => cable.callbacks[0].received({ ...envelope(2, "system", "Work started"), state: "cancelled", terminal: false }))
+    expect(execution).toHaveAttribute("data-sequence", "2")
+    expect(execution).not.toHaveAttribute("data-state", "cancelled")
+    expect(cable.created[0].unsubscribe).not.toHaveBeenCalled()
+
+    act(() => cable.callbacks[0].received({ ...envelope(3, "system", "Cancellation accepted"), state: "cancelled", terminal: true }))
+    expect(execution).toHaveAttribute("data-sequence", "3")
+    expect(execution).toHaveAttribute("data-state", "cancelled")
+    expect(cable.created[0].unsubscribe).toHaveBeenCalledOnce()
+    expect(xterm.instance.writeln).toHaveBeenCalledWith("[system] Cancellation accepted")
+  })
+
+  it("keeps the final cancellation response authoritative over delayed Cable rows", async () => {
+    const started = { id: 2, occurredAt: "2026-09-07T12:00:01Z", sequence: 2, stream: "system", text: "Work started" }
+    const cancelled = { id: 3, occurredAt: "2026-09-07T12:00:01Z", sequence: 3, stream: "system", text: "Cancellation accepted" }
+    vi.mocked(fetch).mockResolvedValueOnce(new Response(JSON.stringify({
+      ...queued, outputs: [...queued.outputs, started, cancelled], sequence: 3, state: "cancelled"
+    }), { status: 200 }))
+    const { container } = render(<SafeTerminal commands={commands} createUrl="/admin/terminal_executions" executions={[{ ...queued, outputs: [], sequence: 0 }]} />)
+    await waitFor(() => expect(cable.callbacks).toHaveLength(1))
+    const execution = container.querySelector('[data-execution-id="op-1"]')!
+
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }))
+    await waitFor(() => expect(execution).toHaveAttribute("data-state", "cancelled"))
+    expect(execution).toHaveAttribute("data-sequence", "3")
+    expect(cable.created[0].unsubscribe).toHaveBeenCalledOnce()
+
+    act(() => {
+      cable.callbacks[0].received(envelope(2, "system", "Work started"))
+      cable.callbacks[0].received({ ...envelope(3, "system", "Cancellation accepted"), state: "cancelled", terminal: true })
+    })
+    expect(execution).toHaveAttribute("data-sequence", "3")
+    expect(execution).toHaveAttribute("data-state", "cancelled")
+    expect(cable.created[0].unsubscribe).toHaveBeenCalledOnce()
+    expect(xterm.instance.writeln.mock.calls.filter(([line]) => line === "[system] Cancellation accepted")).toHaveLength(1)
+  })
+
+  it("keeps replay attached if a cancellation response is not yet terminal", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(new Response(JSON.stringify({ ...queued, state: "running" }), { status: 200 }))
+    const { container } = render(<SafeTerminal commands={commands} createUrl="/admin/terminal_executions" executions={[queued]} />)
+    await waitFor(() => expect(cable.callbacks).toHaveLength(1))
+    const execution = container.querySelector('[data-execution-id="op-1"]')!
+
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }))
+    await waitFor(() => expect(execution).toHaveAttribute("data-state", "running"))
+    expect(cable.created[0].unsubscribe).not.toHaveBeenCalled()
+
+    act(() => cable.callbacks[0].received({ ...envelope(2, "system", "Cancellation accepted"), state: "cancelled", terminal: true }))
+    expect(execution).toHaveAttribute("data-state", "cancelled")
+    expect(execution).toHaveAttribute("data-sequence", "2")
+    expect(cable.created[0].unsubscribe).toHaveBeenCalledOnce()
+  })
+
+  it("keeps a terminal Cable result when its identical HTTP response arrives later", async () => {
+    let resolveRequest: ((response: Response) => void) | undefined
+    vi.mocked(fetch).mockReturnValueOnce(new Promise((resolve) => { resolveRequest = resolve }))
+    const { container } = render(<SafeTerminal commands={commands} createUrl="/admin/terminal_executions" executions={[queued]} />)
+    await waitFor(() => expect(cable.callbacks).toHaveLength(1))
+    const execution = container.querySelector('[data-execution-id="op-1"]')!
+    const final = { ...envelope(2, "system", "Cancellation accepted"), state: "cancelled", terminal: true }
+
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }))
+    act(() => cable.callbacks[0].received(final))
+    expect(execution).toHaveAttribute("data-state", "cancelled")
+    expect(cable.created[0].unsubscribe).toHaveBeenCalledOnce()
+
+    await act(async () => resolveRequest?.(new Response(JSON.stringify({
+      ...queued, outputs: [...queued.outputs, final.output], sequence: 2, state: "cancelled"
+    }), { status: 200 })))
+    expect(execution).toHaveAttribute("data-state", "cancelled")
+    expect(execution).toHaveAttribute("data-sequence", "2")
+    expect(cable.created[0].unsubscribe).toHaveBeenCalledOnce()
+    expect(xterm.instance.writeln.mock.calls.filter(([line]) => line === "[system] Cancellation accepted")).toHaveLength(1)
+  })
+
   it("cancels once and reports both cancellation error forms", async () => {
     const fetchMock = vi.mocked(fetch)
     fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({ ...queued, state: "cancelled" }), { status: 200 }))

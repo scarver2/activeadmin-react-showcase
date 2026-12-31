@@ -163,7 +163,9 @@ export default function SafeTerminal({ commands, createUrl, executions: initialE
               ...candidate,
               outputs: orderedUnique([...candidate.outputs, envelope.output]),
               sequence: envelope.output.sequence,
-              state: envelope.state
+              // Replay can label historical rows with the current terminal state.
+              // Expose that state only after receiving the final transcript row.
+              state: terminalStates.includes(envelope.state) && !envelope.terminal ? candidate.state : envelope.state
             } : candidate))
             if (envelope.terminal) {
               subscription.unsubscribe()
@@ -195,6 +197,13 @@ export default function SafeTerminal({ commands, createUrl, executions: initialE
       const payload = await response.json()
       if (!response.ok) throw new Error(payload.error || "Cancellation failed")
 
+      // The cancellation response contains the complete durable transcript.
+      // Advance the cursor before queued Cable callbacks can replay older rows.
+      if (terminalStates.includes(payload.state)) {
+        cursors.current.set(payload.operationId, Math.max(cursors.current.get(payload.operationId) || 0, payload.sequence))
+        subscriptions.current.get(payload.operationId)?.unsubscribe()
+        subscriptions.current.delete(payload.operationId)
+      }
       setExecutions((current) => current.map((candidate) => candidate.operationId === payload.operationId ? payload : candidate))
     } catch (commandError) {
       setError((commandError as Error).message)
