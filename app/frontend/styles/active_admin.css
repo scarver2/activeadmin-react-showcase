@@ -288,7 +288,9 @@ html.dark body:has([data-showcase-theme-marker="v3_slate"]) {
 }
 
 @media (max-width: 72rem) {
+  /* Let wrapped controls reserve their actual height above the breadcrumb. */
   .showcase-top-shell {
+    position: sticky;
     flex-wrap: wrap;
     height: auto;
     min-height: 7rem;
@@ -298,8 +300,8 @@ html.dark body:has([data-showcase-theme-marker="v3_slate"]) {
     flex-basis: 65%;
   }
 
-  body > div:has(> #main-menu) {
-    padding-top: 7rem;
+  .showcase-top-shell + div {
+    padding-top: 0;
   }
 
   .workspace-global-search kbd {
@@ -316,10 +318,6 @@ html.dark body:has([data-showcase-theme-marker="v3_slate"]) {
 
   .showcase-top-shell > .grow {
     flex-basis: 75%;
-  }
-
-  body > div:has(> #main-menu) {
-    padding-top: 9.75rem;
   }
 
   .workspace-global-search .command-palette-trigger {
