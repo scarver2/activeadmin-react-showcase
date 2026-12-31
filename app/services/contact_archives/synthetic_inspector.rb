@@ -30,18 +30,18 @@ module ContactArchives
       end
     end
 
-    def export(format)
+    def export(format, selected = contacts)
       exporter, content_type = EXPORTERS.fetch(format)
       Tempfile.create([ "showcase-synthetic-contacts", ".#{format}" ]) do |file|
-        exporter.new(export_contacts).to_file(file.path)
+        exporter.new(export_contacts(selected)).to_file(file.path)
         { body: File.binread(file.path), content_type: content_type, filename: "northstar-synthetic.#{format}" }
       end
     end
 
     private
 
-    def export_contacts
-      contacts.map do |contact|
+    def export_contacts(selected)
+      selected.map do |contact|
         contact.dup.tap { |copy| copy.source = contact.source.except(:path) }
       end
     end

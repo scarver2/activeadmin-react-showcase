@@ -4,7 +4,7 @@
 
 Showcase 0.39.0 begins [#152](https://github.com/scarver2/activeadmin-react-showcase/issues/152)
 with an authenticated, native Rails inspector at `/admin/contact_archives`.
-It is a read-only educational slice, not the completed upload/import/round-trip laboratory.
+The review workflow adds bounded synthetic import. Apple archive round trips remain unverified.
 
 ## Provenance and ownership
 
@@ -46,7 +46,7 @@ Shared values do not establish identity; nothing is automatically merged.
 
 - Administrator authentication protects the inspector and every download.
 - The parser receives one fixed committed directory with strict parsing.
-- No upload, arbitrary path, archive extraction, live-store access or image decoding is exposed.
+- No arbitrary path, archive extraction, live-store access or image decoding is exposed.
 - No CRM record is written by inspection or downloads; no database migration is needed.
 - Rails escapes fixture text, including a deliberate script-shaped note.
 - Three allowlisted formats delegate to upstream exporters using an automatically
@@ -54,13 +54,17 @@ Shared values do not establish identity; nothing is automatically merged.
 - Export-only contact copies omit absolute parser source paths while retaining
   relative provenance; neither the upstream parser nor its original contacts are mutated.
 - The complete current workflow works without JavaScript. React adds no value to
-  this bounded read-only slice and is intentionally not introduced.
+  this bounded workflow and is intentionally not introduced.
+
+## Reviewer workflow
+
+Select the three files in the committed Northstar.abbu bundle. Rack handles multipart storage. Rails accepts only the three filenames with identical contents and a 4 KiB per-file limit. Set a request body limit at the ingress as well. Rails parses the byte-identical committed copy. The session retains only the administrator ID for verification.
+
+Choose the Avery profile and job title separately or skip Avery and include Jordan. Preview and export copies before import. The first email is the CRM key. Unspecified fills missing job titles. Every row gets the Operations lead role. An exact replay leaves records untouched. A conflicting email rolls back the batch. CRM has no fields for images, secondary email addresses or phone numbers. The normalized downloads preserve the chosen source profile.
 
 ## Remaining #152 acceptance
 
-Bounded uploads and safe archive/path handling; modern SQLite fixture evidence;
-reviewer-controlled reconciliation; explicit transactional/idempotent CRM import;
-authorized selected-CRM export; image handling; and field-preservation round-trip
+Modern SQLite fixture evidence, authorized CRM-to-archive export, image handling and field-preservation round-trip
 proof remain outstanding. ABBU archive writing remains upstream work: neither
 normalized SQLite export nor a hand-authored fixture is an Apple-compatible writer.
 Do not close #152 based on this slice, publish, deploy or adopt it in Rodeo.
@@ -71,7 +75,7 @@ Request/service specs cover real parsing and exporter behavior, fixture field
 preservation, exact evidence, escaping, authentication, format rejection and
 read-only integrity. Chromium covers native inspection/download with JavaScript
 enabled and disabled, desktop and narrow/dark presentation.
-Local gates: 800 RSpec examples, zero failures (94.47% line / 85.00% branch
+Historical 0.39.0 gates: 800 RSpec examples, zero failures (94.47% line / 85.00% branch
 coverage); 324 frontend tests with 100% coverage; TypeScript and Vite build;
 613 Ruby files without offenses; RBS validation; zero Brakeman warnings; two
 Chromium scenarios passed. No migrations or new frontend runtime dependencies.
