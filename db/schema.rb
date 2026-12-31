@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_02_000000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_31_000100) do
   create_table "account_documents", force: :cascade do |t|
     t.string "account_id", null: false
     t.index ["account_id"], name: "index_account_documents_on_account_id", unique: true
@@ -343,6 +343,22 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_02_000000) do
     t.index ["admin_user_id", "showcase_asset_id"], name: "index_image_annotations_on_admin_user_id_and_showcase_asset_id", unique: true
     t.index ["admin_user_id"], name: "index_image_annotations_on_admin_user_id"
     t.index ["showcase_asset_id"], name: "index_image_annotations_on_showcase_asset_id"
+  end
+
+  create_table "integration_receipts", force: :cascade do |t|
+    t.integer "admin_user_id", null: false
+    t.string "request_key", null: false
+    t.string "scenario", null: false
+    t.string "state", null: false
+    t.integer "attempt", default: 0, null: false
+    t.integer "tick", default: 0, null: false
+    t.integer "retry_at"
+    t.integer "last_sequence", default: 0, null: false
+    t.json "events", default: [], null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["admin_user_id", "scenario", "request_key"], name: "idx_on_admin_user_id_scenario_request_key_e63f9bde32", unique: true
+    t.index ["admin_user_id"], name: "index_integration_receipts_on_admin_user_id"
   end
 
   create_table "material_spheres", force: :cascade do |t|
@@ -776,6 +792,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_02_000000) do
   add_foreign_key "hierarchy_nodes", "admin_users"
   add_foreign_key "image_annotations", "admin_users"
   add_foreign_key "image_annotations", "showcase_assets"
+  add_foreign_key "integration_receipts", "admin_users", on_delete: :cascade
   add_foreign_key "material_spheres", "admin_users"
   add_foreign_key "message_attachments", "chat_messages", column: ["message_id", "chat_room_id"], primary_key: ["id", "chat_room_id"]
   add_foreign_key "message_dispositions", "chat_messages", column: ["message_id", "chat_room_id"], primary_key: ["id", "chat_room_id"]
