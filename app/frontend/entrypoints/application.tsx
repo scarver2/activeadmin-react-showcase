@@ -11,6 +11,7 @@ import { lazy, Suspense } from "react"
 
 import { registerComponent, start } from "active_admin/react"
 
+import ReportFields from "../components/ReportFields"
 import AccountExplorer from "../components/AccountExplorer"
 import AccountInspectorLauncher from "../components/AccountInspectorLauncher"
 import ActivityCenter from "../components/ActivityCenter"
@@ -120,6 +121,7 @@ function LazyTinyMceEditor(props: TinyMceEditorProps) {
   )
 }
 
+registerComponent("ReportFields", ReportFields)
 registerComponent("AccountExplorer", AccountExplorer)
 registerComponent("AccountInspectorLauncher", AccountInspectorLauncher)
 registerComponent("ActivityCenter", ActivityCenter)

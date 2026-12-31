@@ -10,10 +10,26 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_02_000000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_31_000300) do
   create_table "account_documents", force: :cascade do |t|
     t.string "account_id", null: false
     t.index ["account_id"], name: "index_account_documents_on_account_id", unique: true
+  end
+
+  create_table "account_reports", force: :cascade do |t|
+    t.integer "admin_user_id", null: false
+    t.string "request_key", null: false
+    t.json "fields", null: false
+    t.string "region"
+    t.string "ordering", null: false
+    t.string "state", default: "queued", null: false
+    t.text "result"
+    t.datetime "expires_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["admin_user_id", "request_key"], name: "index_account_reports_on_admin_user_id_and_request_key", unique: true
+    t.index ["admin_user_id"], name: "index_account_reports_on_admin_user_id"
+    t.index ["expires_at"], name: "index_account_reports_on_expires_at"
   end
 
   create_table "accounts", force: :cascade do |t|
@@ -751,6 +767,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_02_000000) do
     t.check_constraint "state IN ('backlog', 'ready', 'in_progress', 'review', 'done')", name: "workflow_items_valid_state"
   end
 
+  add_foreign_key "account_reports", "admin_users"
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "agent_events", "agent_runs"
