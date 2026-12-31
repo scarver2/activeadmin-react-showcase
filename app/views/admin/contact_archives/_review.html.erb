@@ -8,36 +8,40 @@
 <% if session[:archive_owner] == current_admin_user.id %>
   <% review = ContactArchives::Review.new %>
   <% pair = review.sources.select { |person| person.first_name == "Avery" } %>
-  <h3 class="mt-4 font-semibold">Verified · compare Avery records</h3>
-  <div class="grid gap-2 sm:grid-cols-2">
-    <% pair.each do |person| %>
-      <p class="rounded border p-3"><%= person.full_name %> · <%= person.job_title %> · <%= person.emails.pluck(:address).join(", ") %> · No image</p>
+  <section data-testid="archive-review" class="mt-4 grid min-w-0 gap-3 rounded border p-4" style="overflow-wrap: anywhere">
+    <h3 class="font-semibold">Verified · compare Avery records</h3>
+    <div class="grid gap-2 sm:grid-cols-2">
+      <% pair.each do |person| %>
+        <p class="rounded border p-3"><%= person.full_name %> · <%= person.job_title %> · <%= person.emails.pluck(:address).join(", ") %> · No image</p>
+      <% end %>
+    </div>
+    <p>Choose a source for Avery's profile and an independent title. Other fields follow the profile. The shared identifiers are listed below. CRM uses the first email, Operations lead and a default title of Unspecified when missing.</p>
+    <%= form_with url: admin_contact_archives_path, method: :get, class: "grid gap-3 my-3" do |form| %>
+      <label>Avery profile <%= form.select :profile, pair.map(&:last_name), include_blank: "Skip Avery", selected: params[:profile] %></label>
+      <label>Avery title <%= form.select :position, pair.map(&:job_title), selected: params[:position] %></label>
+      <label><%= form.check_box :jordan, checked: params[:jordan] == "1" %> Include Jordan Ellis</label>
+      <%= form.submit "Preview selection", class: "rounded border p-2" %>
     <% end %>
-  </div>
-  <p>Choose a source for Avery's profile and an independent title. Other fields follow the profile. The shared identifiers are listed below. CRM uses the first email, Operations lead and a default title of Unspecified when missing.</p>
-  <%= form_with url: admin_contact_archives_path, method: :get, class: "grid gap-3 my-3" do |form| %>
-    <label>Avery profile <%= form.select :profile, pair.map(&:last_name), include_blank: "Skip Avery", selected: params[:profile] %></label>
-    <label>Avery title <%= form.select :position, pair.map(&:job_title), selected: params[:position] %></label>
-    <label><%= form.check_box :jordan, checked: params[:jordan] == "1" %> Include Jordan Ellis</label>
-    <%= form.submit "Preview selection", class: "rounded border p-2" %>
-  <% end %>
-  <% if people %>
-    <h3>Canonical preview</h3>
-    <% people.each do |person| %>
-      <% fields = review.attributes(person) %>
-      <p><%= fields.values.join(" · ") %></p>
-      <% if (match = Contact.find_by(email: fields.fetch(:email))) %>
-        <p>Existing CRM match · <%= match.full_name %> · <%= match.job_title %> · <%= match.account.name %>. Conflicts stop the entire import.</p>
+    <% if people %>
+      <h3 class="font-semibold">Canonical preview</h3>
+      <% people.each do |person| %>
+        <% fields = review.attributes(person) %>
+        <p><strong><%= person.first_name %> <%= person.last_name %></strong> · <%= fields.fetch(:email) %><br>Job title · <%= fields.fetch(:job_title) %><br>CRM role · <%= fields.fetch(:relationship_role) %></p>
+        <% if (match = Contact.find_by(email: fields.fetch(:email))) %>
+          <p>Existing CRM match · <%= match.full_name %> · <%= match.job_title %> · <%= match.account.name %>. Conflicts stop the entire import.</p>
+        <% end %>
+      <% end %>
+      <% choices = params.permit(:profile, :position, :jordan).to_h %>
+      <div class="flex flex-wrap gap-3">
+      <% %w[csv json vcf].each do |format| %>
+        <%= link_to "Selected #{format.upcase}", admin_contact_archives_selected_path(choices.merge(kind: format)), data: { turbo: false } %>
+      <% end %>
+      </div>
+      <%= form_with url: admin_contact_archives_import_path, data: { turbo: false }, class: "flex flex-wrap items-center gap-3" do |form| %>
+        <% choices.each do |key, value| %><%= form.hidden_field key, value: value %><% end %>
+        <label>Destination account <%= form.collection_select :account, Account.order(:name), :id, :name, { include_blank: true }, required: true, class: "max-w-full" %></label>
+        <%= form.submit "Import selection", class: "rounded border p-2" %>
       <% end %>
     <% end %>
-    <% choices = params.permit(:profile, :position, :jordan).to_h %>
-    <% %w[csv json vcf].each do |format| %>
-      <%= link_to "Selected #{format.upcase}", admin_contact_archives_selected_path(choices.merge(kind: format)), data: { turbo: false } %>
-    <% end %>
-    <%= form_with url: admin_contact_archives_import_path, data: { turbo: false }, class: "my-3" do |form| %>
-      <% choices.each do |key, value| %><%= form.hidden_field key, value: value %><% end %>
-      <label>Destination account <%= form.collection_select :account, Account.order(:name), :id, :name, { include_blank: true }, required: true %></label>
-      <%= form.submit "Import selection", class: "rounded border p-2" %>
-    <% end %>
-  <% end %>
+  </section>
 <% end %>
