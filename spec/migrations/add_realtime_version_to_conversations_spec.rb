@@ -38,6 +38,8 @@ RSpec.describe AddRealtimeVersionToConversations do
         20_261_001_033_000,
         20_261_001_040_000,
         20_261_002_000_000,
+        20_261_231_000_100,
+        20_261_231_000_200,
         20_261_231_000_300
       )
       expect(connection.columns(:chat_rooms).map(&:name)).to include("realtime_version")
