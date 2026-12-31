@@ -9,6 +9,11 @@ ActiveAdmin.register_page "Integration Lab" do
 
     private
 
+    def show_receipt
+      redirect_to admin_integration_lab_path(receipt: @receipt.id)
+    end
+
+
     def load_receipt
       return if action_name == "index" && !params.key?(:receipt)
 
@@ -17,16 +22,16 @@ ActiveAdmin.register_page "Integration Lab" do
   end
 
   page_action :simulate, method: :post do
-    receipt = IntegrationReceipt.start!(owner: current_admin_user, scenario: params.require(:scenario).to_s,
+    @receipt = IntegrationReceipt.start!(owner: current_admin_user, scenario: params.require(:scenario).to_s,
                                         key: params.require(:request_key).to_s)
-    redirect_to admin_integration_lab_path(receipt: receipt.id)
+    show_receipt
   rescue ActiveRecord::RecordInvalid
     head :unprocessable_content
   end
 
   page_action :recover, method: :post do
     @receipt.recover!(step: params[:step], expected_attempt: params[:attempt])
-    redirect_to admin_integration_lab_path(receipt: @receipt.id)
+    show_receipt
   end
 
   content title: "Integration Lab" do
