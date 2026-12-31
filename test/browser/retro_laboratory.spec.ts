@@ -20,6 +20,13 @@ for (const key of ["c64_geos", "atari_st"]) {
         await expect(study).toHaveCSS("color-scheme", "light")
         await expect(study.getByRole("region", { name: "Account records" })).toHaveCSS("overflow-x", "auto")
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+        const breadcrumb = page.getByRole("navigation", { name: "breadcrumb", exact: true })
+        await expect(breadcrumb).toBeVisible()
+        await expect.poll(async () => {
+          const header = await page.locator(".showcase-top-shell").boundingBox()
+          const links = await breadcrumb.boundingBox()
+          return header && links && links.y >= header.y + header.height
+        }).toBe(true)
         const footer = study.locator("footer")
         await expect(footer).toHaveCSS("border-block-start-width", "1px")
         await expect(footer).toHaveCSS("border-block-start-style", "solid")
