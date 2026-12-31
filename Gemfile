@@ -18,6 +18,7 @@ gem "image_processing", "~> 2.2"
 gem "ruby-vips"
 gem "jbuilder"
 gem "kamal", require: false
+gem "lwo_mesh", path: "gems/lwo_mesh"
 gem "noticed", "3.3.0"
 gem "paper_trail", "17.0.0"
 gem "paper_trail_diff", "0.13.1"
