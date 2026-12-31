@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_02_000000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_31_000200) do
   create_table "account_documents", force: :cascade do |t|
     t.string "account_id", null: false
     t.index ["account_id"], name: "index_account_documents_on_account_id", unique: true
@@ -115,6 +115,29 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_02_000000) do
     t.index ["public_id"], name: "index_agent_runs_on_public_id", unique: true
     t.check_constraint "progress BETWEEN 0 AND 100", name: "agent_runs_progress_range"
     t.check_constraint "state IN ('queued', 'running', 'completed', 'cancelled')", name: "agent_runs_valid_state"
+  end
+
+  create_table "architecture_decisions", force: :cascade do |t|
+    t.integer "admin_user_id", null: false
+    t.integer "predecessor_id"
+    t.integer "dependency_id"
+    t.string "state", default: "proposed", null: false
+    t.text "title", null: false
+    t.text "context", null: false
+    t.text "direction", null: false
+    t.text "alternatives", null: false
+    t.text "consequences", null: false
+    t.text "invariants", null: false
+    t.text "evidence", null: false
+    t.text "implementation", null: false
+    t.text "tests", null: false
+    t.text "documentation", null: false
+    t.datetime "accepted_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["admin_user_id"], name: "index_architecture_decisions_on_admin_user_id"
+    t.index ["dependency_id"], name: "index_architecture_decisions_on_dependency_id"
+    t.index ["predecessor_id"], name: "index_architecture_decisions_on_predecessor_id"
   end
 
   create_table "audit_profiles", force: :cascade do |t|
@@ -755,6 +778,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_02_000000) do
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "agent_events", "agent_runs"
   add_foreign_key "agent_runs", "admin_users"
+  add_foreign_key "architecture_decisions", "admin_users"
+  add_foreign_key "architecture_decisions", "architecture_decisions", column: "dependency_id"
+  add_foreign_key "architecture_decisions", "architecture_decisions", column: "predecessor_id"
   add_foreign_key "audit_profiles", "admin_users"
   add_foreign_key "bulk_region_batches", "admin_users"
   add_foreign_key "chat_messages", "chat_messages", column: ["reply_to_message_id", "chat_room_id"], primary_key: ["id", "chat_room_id"]
