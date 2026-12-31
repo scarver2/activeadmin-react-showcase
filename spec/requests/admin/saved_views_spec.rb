@@ -55,32 +55,41 @@ RSpec.describe "Personal saved workspaces" do
     expect(saved.reload.name).to eq("Renamed")
   end
 
-  it "renders filtered grouped data, pagination, empty and stale-definition recovery" do
-    sign_in admin
-    6.times { |index| create(:account, name: "Workspace #{index}") }
-    view.update!(definition: definition.merge("query" => "Workspace", "group" => "plan"))
-    get admin_saved_view_path(view)
-    expect(response.body).to include("6 accounts", "Next", "Workspace 0")
-    get admin_saved_view_path(view, page: 2)
-    expect(response.body).to include("Previous", "Workspace 5")
-    view.update!(definition: definition.merge("query" => "unmatched"))
-    get admin_saved_view_path(view)
-    expect(response.body).to include("No accounts match")
-    view.update_columns(definition: { "schema" => 99 })
-    get admin_saved_view_path(view)
-    expect(response.body).to include("Repair view definition")
-    get edit_admin_saved_view_path(view)
-    redirect_path = URI.parse(response.location.to_s).path
-    known_destinations = {
-      new_admin_user_session_path => "admin login",
-      admin_saved_views_path => "workspace index",
-      admin_saved_view_path(view) => "workspace show",
-      edit_admin_saved_view_path(view) => "workspace edit",
-      root_path => "root"
-    }
-    destination = response.redirect? ? known_destinations.fetch(redirect_path, "other (redacted)") : "not a redirect"
-    expect(response).to have_http_status(:ok), "Expected repair edit HTTP 200; got #{response.status}, redirect category: #{destination}"
-    patch admin_saved_view_path(view), params: { saved_view: { definition: definition.merge("sort" => "secret") } }
-    expect(response).to have_http_status(:unprocessable_content)
+  shared_examples "stale-schema recovery probe" do |example_name|
+    it example_name do
+      sign_in admin
+      6.times { |index| create(:account, name: "Workspace #{index}") }
+      view.update!(definition: definition.merge("query" => "Workspace", "group" => "plan"))
+      get admin_saved_view_path(view)
+      expect(response.body).to include("6 accounts", "Next", "Workspace 0")
+      get admin_saved_view_path(view, page: 2)
+      expect(response.body).to include("Previous", "Workspace 5")
+      view.update!(definition: definition.merge("query" => "unmatched"))
+      get admin_saved_view_path(view)
+      expect(response.body).to include("No accounts match")
+      view.update_columns(definition: { "schema" => 99 })
+      get admin_saved_view_path(view)
+      expect(response.body).to include("Repair view definition")
+      get edit_admin_saved_view_path(view)
+      redirect_path = URI.parse(response.location.to_s).path
+      known_destinations = {
+        new_admin_user_session_path => "admin login",
+        admin_saved_views_path => "workspace index",
+        admin_saved_view_path(view) => "workspace show",
+        edit_admin_saved_view_path(view) => "workspace edit",
+        root_path => "root"
+      }
+      destination = response.redirect? ? known_destinations.fetch(redirect_path, "other (redacted)") : "not a redirect"
+      expect(response).to have_http_status(:ok), "Expected repair edit HTTP 200; got #{response.status}, redirect category: #{destination}"
+      patch admin_saved_view_path(view), params: { saved_view: { definition: definition.merge("sort" => "secret") } }
+      expect(response).to have_http_status(:unprocessable_content)
+    end
+  end
+
+  include_examples "stale-schema recovery probe", "renders filtered grouped data, pagination, empty and stale-definition recovery"
+
+  # Diagnostic-only: independently isolated examples, with normal randomized ordering.
+  16.times do |index|
+    include_examples "stale-schema recovery probe", "diagnostic stale-schema recovery iteration #{index + 1}"
   end
 end
