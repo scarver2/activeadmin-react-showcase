@@ -8,7 +8,7 @@ ActiveAdmin.register_page "Accessibility Lab" do
     para "Inspect this page with the keyboard. These observations support manual review and cannot certify WCAG conformance."
     panel "Inspection mode" do
       react_component "FocusInspector", props: {}, fallback: lambda {
-        para "Use Tab and Shift+Tab to check the visible focus ring. JavaScript enables the live focus readout."
+        tag.p("Use Tab and Shift+Tab to check the visible focus ring. JavaScript enables the live focus readout.")
       }
     end
     panel "Search and recovery" do

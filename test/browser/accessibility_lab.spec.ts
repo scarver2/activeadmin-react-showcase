@@ -11,6 +11,7 @@ for (const javaScriptEnabled of [true, false]) {
       await page.getByRole("button", { name: "Sign In" }).click()
       await expect(page).toHaveURL(/\/admin$/)
       await page.goto("/admin/accessibility_lab")
+      if (!javaScriptEnabled) await expect(page.getByText("Use Tab and Shift", { exact: false })).toHaveCount(1)
       await page.emulateMedia({ forcedColors: "active", reducedMotion: "reduce" })
       if (javaScriptEnabled) {
         const toggle = page.getByRole("button", { name: "Inspect keyboard focus" })
