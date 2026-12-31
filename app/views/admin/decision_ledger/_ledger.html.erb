@@ -1,0 +1,34 @@
+<%# app/views/admin/decision_ledger/_ledger.html.erb %>
+<details class="my-4 rounded border p-4" open>
+  <summary class="cursor-pointer font-semibold">Propose a decision</summary>
+  <p>Use a PR or issue number for evidence. List service or component paths under Implementation. Use up to 90 characters for the title and 500 for each other field.</p>
+  <% options = ledger.where(state: "accepted").pluck(:title, :id) %>
+  <%= form_with url: admin_decision_ledger_propose_path, class: "grid gap-3 md:grid-cols-2" do |f| %>
+    <% ArchitectureDecision::FIELDS.each do |field| %>
+      <label><%= field.to_s.humanize %><%= f.text_field field, required: true, maxlength: field == :title ? 90 : 500, class: "block w-full rounded border p-2" %></label>
+    <% end %>
+    <label>Replaces <%= f.select :predecessor, options, include_blank: "None" %></label>
+    <label>Depends on <%= f.select :dependency, options, include_blank: "None" %></label>
+    <%= f.submit "Record proposal", class: "rounded border p-3" %>
+  <% end %>
+</details>
+<% ledger.includes(:dependency, predecessor: :dependents).order(id: :desc).each do |item| %>
+  <article id="decision-<%= item.id %>" class="my-4 rounded border p-4">
+    <h2 class="font-bold">#<%= item.id %> · <%= item.title %> · <%= item.state %> <%= item.accepted_at %></h2>
+    <% ArchitectureDecision::FIELDS.drop(1).each do |field| %>
+      <p><strong><%= field.to_s.humanize %></strong> · <%= item.public_send(field) %></p>
+    <% end %>
+    <% if (dependency = item.dependency) %>
+      <p>Depends on <%= link_to dependency.title, "#decision-#{dependency.id}" %> · <%= dependency.state %></p>
+    <% end %>
+    <% if (prior = item.predecessor) %>
+      <h3>Impact review for <%= link_to prior.title, "#decision-#{prior.id}" %></h3>
+      <% [prior, *prior.dependents].each do |affected| %>
+        <p><%= affected.title %> · <%= affected.implementation %> · <%= affected.tests %> · <%= affected.documentation %></p>
+      <% end %>
+    <% end %>
+    <% if item.state == "proposed" %>
+      <%= button_to "Accept decision", admin_decision_ledger_accept_path, params: { decision: item.id }, class: "rounded border p-2" %>
+    <% end %>
+  </article>
+<% end %>
