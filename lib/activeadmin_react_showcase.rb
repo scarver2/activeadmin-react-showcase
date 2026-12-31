@@ -2,5 +2,5 @@
 # frozen_string_literal: true
 
 module ActiveadminReactShowcase
-  VERSION = "0.40.0"
+  VERSION = "0.47.0"
 end
