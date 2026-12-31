@@ -1,0 +1,37 @@
+<%# app/views/admin/permissions_lab/_lab.html.erb %>
+<section aria-labelledby="lab-persona" class="grid gap-5 max-w-4xl">
+  <div class="rounded-lg border p-5 space-y-3">
+    <h2 id="lab-persona" class="text-xl font-semibold">Acting as <%= role %></h2>
+    <p>Choose a synthetic role for this page. Your real administrator permissions stay the same.</p>
+    <div class="flex flex-wrap gap-3">
+      <% %w[observer editor].each do |choice| %>
+        <%= button_to "Switch to #{choice}", admin_permissions_lab_switch_path, params: { role: choice }, class: "rounded border px-4 py-3 font-semibold", disabled: role == choice %>
+      <% end %>
+    </div>
+    <table class="w-full text-left">
+      <caption class="text-left font-semibold">Access to personal workspaces</caption>
+      <thead><tr><th>Role</th><th>Name</th><th>Query</th><th>Favorite</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Observer</th><td>Yes</td><td>Hidden</td><td>Denied</td></tr>
+        <tr><th scope="row">Editor</th><td>Yes</td><td>Yes</td><td>Allowed</td></tr>
+      </tbody>
+    </table>
+    <p>Both roles see only their own records. Open a second tab and switch to observer there. An old editor form will receive HTTP 403 until you switch back.</p>
+  </div>
+  <% if role == "editor" %>
+    <%= button_to "Create sample workspace", admin_permissions_lab_sample_path, class: "rounded border px-4 py-3 font-semibold" %>
+  <% end %>
+  <h2 class="text-lg font-semibold">Your latest workspaces</h2>
+  <% if views.empty? %><p>Switch to editor to create a sample.</p><% end %>
+  <% views.each do |view| %>
+    <article class="rounded-lg border p-4 space-y-2">
+      <h3 class="font-semibold"><%= view.name %></h3>
+      <% if role == "editor" %>
+        <p>Query: <%= view.definition.is_a?(Hash) && view.definition["query"].presence || "No filter" %></p>
+        <%= button_to view.favorite? ? "Favorited" : "Add to favorites", admin_permissions_lab_favorite_path, params: { view_id: view.id }, disabled: view.favorite?, class: "rounded border px-4 py-3" %>
+      <% else %>
+        <p>The editor role is required to inspect the query or change favorites.</p>
+      <% end %>
+    </article>
+  <% end %>
+</section>
