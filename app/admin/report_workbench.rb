@@ -19,8 +19,13 @@ ActiveAdmin.register_page "Report Workbench" do
   end
 
   page_action :generate, method: :post do
-    @report.queue!
-    redirect_to admin_report_workbench_path
+    report = @report.queue!
+    if report.state == "failed"
+      redirect_to admin_report_workbench_path(fields: report.fields, ordering: report.ordering, region: report.region),
+                  alert: "Export failed. Submit a new export to try again."
+    else
+      redirect_to admin_report_workbench_path
+    end
   rescue ActiveRecord::RecordNotSaved
     head :too_many_requests
   end
