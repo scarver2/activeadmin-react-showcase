@@ -15,6 +15,7 @@ for (const javaScriptEnabled of [true, false]) {
       await page.getByText("Verify bundle").click()
       await page.getByLabel("Avery profile").selectOption("Morgan")
       await page.getByLabel("Avery title").selectOption("Operations Lead")
+      await page.getByLabel("Include Jordan Ellis").check()
       await page.getByText("Preview selection").click()
       await expect(page.getByText("Canonical preview")).toBeVisible()
       await page.getByLabel("Destination account").selectOption({ index: 1 })
@@ -37,6 +38,30 @@ for (const javaScriptEnabled of [true, false]) {
       }
       await page.getByText("Import selection").click()
       await expect(page.getByText("Selection imported.")).toBeVisible()
+      const report = page.getByTestId("crm-preservation")
+      await expect(report.getByText("What the CRM retained")).toBeVisible()
+      if (javaScriptEnabled) {
+        await report.getByLabel("Find an omitted field").selectOption({ label: "Nickname" })
+        await expect(report.getByRole("status", { name: "Affected contacts" })).toHaveText("Avery Morgan")
+      }
+      await expect(report).toContainText("Additional emails")
+      await expect(report).toContainText("Unspecified (CRM default)")
+      for (const width of [1280, 390]) {
+        await page.setViewportSize({ width, height: width === 390 ? 844 : 900 })
+        await expect.poll(() => report.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
+        if (process.env.CAPTURE_CRM) {
+          await page.setViewportSize({ width, height: 1500 })
+          await page.evaluate(() => document.fonts.ready.then(() => true))
+          await report.evaluate(node => node.scrollIntoView({ block: "center" }))
+          await report.screenshot({
+            animations: "disabled",
+            path: `docs/screenshots/crm-${javaScriptEnabled ? "js" : "native"}-${width}.png`
+          })
+        }
+      }
+      const download = page.waitForEvent("download")
+      await report.getByText("CRM JSON").click()
+      expect((await download).suggestedFilename()).toBe("northstar-crm.json")
     })
   })
 }

@@ -20,6 +20,9 @@ RSpec.describe "Contact archive inspector" do
     expect { get admin_contact_archives_path }.not_to change(Account, :count)
     expect(response).to have_http_status(:ok)
     expect(response.body).to include("ABBU Contact Archive Inspector", "Legacy plist", "Contacts: 3", "Developer Notes")
+    expect(response.body).to include("Nova Beacon · Linked PNG", "Kit Orbit · No image")
+    expect(response.body.scan("data:image/png;base64,").size).to eq(1)
+    expect(response.body).not_to include(Rails.root.to_s)
     expect(response.body).to include("&lt;script&gt;not executable&lt;/script&gt;")
     expect(response.body).not_to include("<script>not executable</script>")
   end

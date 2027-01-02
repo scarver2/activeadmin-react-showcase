@@ -13,6 +13,7 @@ RSpec.describe ContactArchives::SyntheticInspector do
     expect(inspector.archive.diagnostics).to be_empty
     avery = inspector.contacts.find { |contact| contact.nickname == "Bluebonnet" }
     expect(avery.emails.pluck(:address)).to eq(%w[avery@example.test avery.home@example.test])
+    expect(avery.phones.pluck(:number)).to eq([ "+1 202 555 0101", "+1 202 555 0122" ])
     expect(avery.addresses.first[:street]).to eq("101 Fictional Trail")
     expect(avery.notes).to include("Fictional fixture. <script>not executable</script>")
   end

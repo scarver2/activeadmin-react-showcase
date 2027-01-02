@@ -24,7 +24,7 @@ Fixture SHA-256 receipts:
 | Record | SHA-256 |
 | --- | --- |
 | avery-alternate.abcdp | `0bbdef216bd3747f3aa178965552bea51a26661271b1b1e3d30a3e7d10385640` |
-| avery.abcdp | `a93accfa7e2a1fa7d5296615373f6e34ec5bb9aefd95df008e485e0895b42dde` |
+| avery.abcdp | `9cfc92a064ca982bf1acdda73de9aeab9b7c5e836f5d548fb2f6bb648c8d9ab1` |
 | jordan.abcdp | `f934623b9a36e2dced9e8110d48d483131cb1f190fe5706dfb2927815229ccbe` |
 
 ## Executable mapping
@@ -45,29 +45,67 @@ Shared values do not establish identity; nothing is automatically merged.
 ## Safety and progressive enhancement
 
 - Administrator authentication protects the inspector and every download.
-- The parser receives one fixed committed directory with strict parsing.
-- No arbitrary path, archive extraction, live-store access or image decoding is exposed.
+- The parser receives only fixed committed directories with strict parsing.
+- No arbitrary path, archive extraction, live-store access or user-supplied image decoding is exposed.
 - No CRM record is written by inspection or downloads; no database migration is needed.
 - Rails escapes fixture text, including a deliberate script-shaped note.
 - Three allowlisted formats delegate to upstream exporters using an automatically
   cleaned temporary file; responses are attachments, private/no-store and nosniff.
 - Export-only contact copies omit absolute parser source paths while retaining
   relative provenance; neither the upstream parser nor its original contacts are mutated.
-- The complete current workflow works without JavaScript. React adds no value to
-  this bounded workflow and is intentionally not introduced.
+- The complete current workflow works without JavaScript. React adds a field selector
+  for fields omitted from the CRM projection. Rails renders the entire comparison.
 
 ## Reviewer workflow
 
-Select the three files in the committed Northstar.abbu bundle. Rack handles multipart storage. Rails accepts only the three filenames with identical contents and a 4 KiB per-file limit. Set a request body limit at the ingress as well. Rails parses the byte-identical committed copy. The session retains only the administrator ID for verification.
+Select the three files in the committed Northstar.abbu bundle. Rack handles multipart storage. Rails accepts only the three filenames with identical contents and a 4 KiB per-file limit. Set a request body limit at the ingress as well. Rails parses the byte-identical committed copy. Verification records the administrator ID in the session and clears any previous import receipt.
 
 Choose the Avery profile and job title separately or skip Avery and include Jordan. Preview and export copies before import. The first email is the CRM key. Unspecified fills missing job titles. Every row gets the Operations lead role. An exact replay leaves records untouched. A conflicting email rolls back the batch. CRM has no fields for images, secondary email addresses or phone numbers. The normalized downloads preserve the chosen source profile.
 
+## Inspect the CRM projection in 0.48.0
+
+Verify Northstar, choose Morgan and Operations Lead, include Jordan, select a
+destination and import. The last successful import records the destination ID,
+ordered contact IDs and canonical choices in the authenticated session. Each
+CRM download reloads those IDs in that account and checks every mapped value
+against the fixture. Request parameters cannot widen the selection. A change,
+deletion or move invalidates the receipt. Reverify to start a new review.
+
+| Field | CRM | CRM downloads |
+| --- | --- | --- |
+| First and last names, first email | Preserved | JSON, CSV and vCard |
+| Job title | Selected title or Unspecified | JSON and vCard only |
+| Account and relationship role | Assigned during import | Omitted |
+| Additional email, labels, phones, address, notes, name decorations, organization, department, links and social fields | Source only | Omitted |
+
+Source downloads and CRM downloads have separate names. The JSON regression
+compares reopened values with persisted CRM columns. Unsupported ABBU requests
+return 404. No original Apple archive can be reconstructed from this projection.
+
+## Beacon SQLite sample
+
+Beacon is an independent, read-only parser example. It uses the pinned gem’s
+empty synthetic v22 test schema, with two fixed fictional rows and no CRM input.
+Nova has a 32 × 32 solid blue swatch. Kit has no image. The preview checks the
+fixed path, excludes symlinks, bounds reads to 1,025 bytes and requires the
+exact digest and at most 1 KiB. Arbitrary SQLite uploads remain disabled.
+
+Run `mise exec -- bundle exec ruby script/build_beacon_fixture.rb` in a clean
+checkout with libvips. It creates a fresh tmp/Beacon.abbu and refuses to replace
+an existing destination. SQLite and libvips versions can affect file bytes.
+The committed samples have these SHA-256 digests.
+
+- AddressBook-v22.abcddb `a12a168a6eef5dfc363b6e24bf7d174dedaef26bdca15b277e2efca9fbdf9ada`
+- Images/blue.png `1fdd880c78e3ca3259490d9609373b20a37e08c8b58d798136197b5fb6343b4e`
+
 ## Remaining #152 acceptance
 
-Modern SQLite fixture evidence, authorized CRM-to-archive export, image handling and field-preservation round-trip
-proof remain outstanding. ABBU archive writing remains upstream work: neither
-normalized SQLite export nor a hand-authored fixture is an Apple-compatible writer.
-Do not close #152 based on this slice, publish, deploy or adopt it in Rodeo.
+[Upstream Apple experiments](https://github.com/scarver2/abbu/pull/90) document
+the risk of losing committed changes if a write-ahead log is dropped. The
+[writer](https://github.com/scarver2/abbu/issues/88) and
+[certification](https://github.com/scarver2/abbu/issues/89) remain prerequisites.
+Keep #152 open until a reviewed upstream version can produce a compatible
+archive from selected CRM rows, reopen it and compare the preserved fields.
 
 ## Verification
 
@@ -91,6 +129,18 @@ Screenshot SHA-256 receipts (Chromium, synthetic fixture only):
 
 - Desktop: `88ef457c1b35e941236905041ea439fac5a89a36806cfadd80ad85d499302013`
 - Narrow/dark: `2b89dbd08bbcc1005715ab6204a7992c197b309eef5cdab90a5fb37303c944bc`
+
+## CRM captures in 0.48.0
+
+Use `CAPTURE_CRM=1 mise exec -- npx playwright test test/browser/contact_archives_review.spec.ts`
+in an isolated test checkout. The browser server resets the test database.
+The captures use Chromium, the synthetic selection above and abbu 0.9.0.
+Each filename records JavaScript mode and viewport width. SHA-256 follows each link.
+
+- [crm-js-1280.png](screenshots/crm-js-1280.png) `71bdffa02501c3a1c3d1adb7e51ed48bce2bedd01d0a365e7ddb60ddbaddafed`
+- [crm-js-390.png](screenshots/crm-js-390.png) `d2625b63b2cdd48604b300514447d88033b67b844c8581b316eb63e55d60b24e`
+- [crm-native-1280.png](screenshots/crm-native-1280.png) `3f2cec7412155cbaf0dcaf111a043aaf503e8555f1c18c4b4c17bd5e4cf7a691`
+- [crm-native-390.png](screenshots/crm-native-390.png) `9dbbff587c5cce63317ac4a753d80186310c10efc54b4fa6400ec22f4170ec65`
 
 —
 Stan Carver II
