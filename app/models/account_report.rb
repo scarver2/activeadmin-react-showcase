@@ -24,13 +24,19 @@ class AccountReport < ApplicationRecord
   def queue!
     admin_user.with_lock do
       reports = self.class.where(admin_user:)
-      return if reports.exists?(request_key:)
+      existing = reports.find_by(request_key:)
+      return existing if existing
 
       raise ActiveRecord::RecordNotSaved if reports.where(expires_at: Time.current..).count >= 10
 
       save!
     end
-    AccountReportJob.perform_later(id)
+    unless enqueue_report
+      # A worker may already have started despite an ambiguous enqueue error.
+      # Only fail a still-queued report; a delayed job will then be a no-op.
+      with_lock { update!(state: "failed") if state == "queued" }
+    end
+    reload
   end
 
   def generate!
@@ -52,6 +58,13 @@ class AccountReport < ApplicationRecord
   end
 
   private
+
+  def enqueue_report
+    AccountReportJob.perform_later(id)
+  rescue StandardError => error
+    Rails.logger.warn("Account report enqueue failed (#{error.class})")
+    false
+  end
 
   def spreadsheet_cell(value)
     text = value.to_s.gsub(/[[:cntrl:]]/, " ")
