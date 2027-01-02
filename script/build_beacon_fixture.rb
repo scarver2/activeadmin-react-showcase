@@ -10,9 +10,15 @@ require "vips"
 # Pinned upstream test schema only. This fixed parser sample cannot restore a Contacts library.
 require File.join(Gem::Specification.find_by_name("abbu").full_gem_path, "spec/support/compatibility_fixtures")
 
-class BeaconRecord < ActiveRecord::Base
-  self.table_name = "ZABCDRECORD"
-  self.primary_key = "Z_PK"
+def seed_beacon(connection)
+  table = Arel::Table.new("ZABCDRECORD")
+  rows = [ [ 1, 14, "Nova", "Beacon", "blue" ], [ 2, 14, "Kit", "Orbit", nil ] ]
+  columns = %w[Z_PK Z_ENT ZFIRSTNAME ZLASTNAME ZIMAGEURI].map { |name| table[name] }
+  rows.each do |values|
+    statement = Arel::InsertManager.new
+    statement.into(table).insert(columns.zip(values))
+    connection.insert(statement)
+  end
 end
 
 Dir.mktmpdir("beacon") do |directory|
@@ -21,10 +27,9 @@ Dir.mktmpdir("beacon") do |directory|
   FileUtils.mkdir_p(images)
   database = File.join(target, "AddressBook-v22.abcddb")
   CompatibilityFixtures.build_database(database, :empty)
-  BeaconRecord.establish_connection(adapter: "sqlite3", database: database, pragmas: { journal_mode: :delete })
-  BeaconRecord.create!(Z_PK: 1, Z_ENT: 14, ZFIRSTNAME: "Nova", ZLASTNAME: "Beacon", ZIMAGEURI: "blue")
-  BeaconRecord.create!(Z_PK: 2, Z_ENT: 14, ZFIRSTNAME: "Kit", ZLASTNAME: "Orbit")
-  BeaconRecord.connection_pool.disconnect!
+  pool = ActiveRecord::Base.establish_connection(adapter: "sqlite3", database: database, pragmas: { journal_mode: :delete })
+  pool.with_connection { |connection| seed_beacon(connection) }
+  pool.disconnect!
   image = File.join(images, "blue.png")
   Vips::Image.black(32, 32).new_from_image([ 24, 112, 220 ]).pngsave(image, strip: true)
   destination = File.expand_path("../tmp/Beacon.abbu", __dir__)
