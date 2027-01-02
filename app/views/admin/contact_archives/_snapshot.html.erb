@@ -1,0 +1,23 @@
+<%# app/views/admin/contact_archives/_snapshot.html.erb %>
+<section class="grid min-w-0 gap-4" style="overflow-wrap: anywhere">
+  <h3 class="text-lg font-semibold">What the CRM retained</h3>
+  <p>Compared with your last reviewed selection. All downloads include the stored name and primary email. JSON and vCard retain job titles. CSV omits them. The account and Operations lead role stay in Showcase.</p>
+  <div class="grid gap-3 md:grid-cols-2">
+    <% comparison.each do |entry| %>
+      <article class="grid content-start gap-2 rounded-lg border p-4">
+        <h4 class="font-semibold"><%= entry.fetch(:name) %></h4>
+        <p><%= entry.fetch(:email) %></p>
+        <p>Job title · <%= entry.fetch(:title) %><%= " (CRM default)" if entry.fetch(:defaulted) %></p>
+        <p class="font-semibold">Only in the source</p>
+        <p><%= entry.fetch(:omitted).join(", ") %></p>
+      </article>
+    <% end %>
+  </div>
+  <div class="flex flex-wrap gap-3">
+    <% ContactArchives::SyntheticInspector::EXPORTERS.each_key do |kind| %>
+      <%= link_to "CRM #{kind == "vcf" ? "vCard" : kind.upcase}", admin_contact_archives_crm_path(kind: kind),
+                  class: "rounded border px-3 py-2", data: { turbo: false } %>
+    <% end %>
+  </div>
+  <p>These files contain CRM fields only. Apple Contacts archive creation and verification are unavailable.</p>
+</section>

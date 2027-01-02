@@ -45,7 +45,7 @@ module ContactArchives
 
     def import!(people, account)
       Contact.transaction do
-        people.each do |person|
+        people.map do |person|
           fields = attributes(person)
           contact = Contact.find_or_initialize_by(email: fields.fetch(:email))
           if contact.persisted?
@@ -53,6 +53,7 @@ module ContactArchives
           else
             contact.update!(fields.merge(account:))
           end
+          contact.id
         end
       end
     end

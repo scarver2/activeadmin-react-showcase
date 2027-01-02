@@ -1,12 +1,23 @@
 # sig/contact_archives.rbs
 
 module ContactArchives
+  class CrmSnapshot
+    def initialize: (Hash[String, untyped] receipt) -> void
+    def comparison: () -> Array[Hash[Symbol, untyped]]
+    def export: (String kind) -> Hash[Symbol, String]
+  end
+
+  class BeaconSample
+    def archive: () -> untyped
+    def preview: (untyped contact) -> String?
+  end
+
   class SyntheticInspector
     REVISION: String
     EXPORTERS: Hash[String, Array[untyped]]
     def archive: () -> untyped
     def contacts: () -> Array[untyped]
     def evidence: () -> Array[Hash[Symbol, untyped]]
-    def export: (String format) -> Hash[Symbol, String]
+    def export: (String format, ?Array[untyped] selected) -> Hash[Symbol, String]
   end
 end

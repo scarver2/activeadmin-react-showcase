@@ -16,6 +16,9 @@ for (const javaScriptEnabled of [true, false]) {
       await expect(page.getByText("Parser: Legacy plist · Contacts: 3 · Diagnostics: 0")).toBeVisible()
       await expect(page.getByRole("heading", { name: "Exact shared-value evidence" })).toBeVisible()
       await expect(page.getByText("Fictional fixture. <script>not executable</script>", { exact: false })).toBeVisible()
+      const swatch = page.getByRole("img", { name: "Synthetic blue swatch" })
+      await expect.poll(() => swatch.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBe(32)
+      await expect(page.getByText("Kit Orbit · No image · No email")).toBeVisible()
       const downloadPromise = page.waitForEvent("download")
       await page.getByRole("link", { name: "Download synthetic JSON" }).click()
       const download = await downloadPromise

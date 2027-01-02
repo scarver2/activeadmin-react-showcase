@@ -32,6 +32,63 @@ RSpec.describe "Archive review" do
     expect(Contact.find_by!(email: "avery@example.test").job_title).to eq("Operations Lead")
   end
 
+  it "compares persisted contacts and exports only the imported CRM subset" do
+    sign_in create(:admin_user)
+    target = create(:account)
+    choice = { profile: "Morgan", position: "Operations Lead", jordan: "1", account: target.id }
+    post admin_contact_archives_verify_path, params: { records: files }
+    get admin_contact_archives_crm_path(kind: "json")
+    expect(response).to have_http_status(:forbidden)
+    post admin_contact_archives_import_path, params: choice
+    follow_redirect!
+    expect(response.body).to include("What the CRM retained", "Additional emails", "Unspecified (CRM default)")
+    other = create(:contact, account: target)
+    %w[json csv vcf].each do |kind|
+      get admin_contact_archives_crm_path(kind: kind), params: { ids: [ other.id ] }
+      expect(response).to have_http_status(:ok)
+      expect(response.headers["Content-Disposition"]).to include("northstar-crm.#{kind}")
+      expect(response.headers["Cache-Control"]).to include("no-store")
+      expect(response.headers["X-Content-Type-Options"]).to eq("nosniff")
+      expect(response.body).to include("avery@example.test", "jordan@example.test")
+      if kind == "csv"
+        expect(response.body).not_to include("Unspecified")
+      else
+        expect(response.body).to include("Operations Lead", "Unspecified")
+      end
+      expect(response.body).not_to include(other.email)
+      expect(response.body).not_to include("avery.home@example.test")
+      expect(response.body).not_to include("Bluebonnet")
+    end
+    get admin_contact_archives_crm_path(kind: "json")
+    exported = JSON.parse(response.body).map do |row|
+      [ row.fetch("first_name"), row.fetch("last_name"), row.fetch("job_title"), row.fetch("emails").fetch(0).fetch("address") ]
+    end
+    expect(exported).to eq(Contact.where(email: %w[avery@example.test jordan@example.test])
+                                  .order(:id).pluck(:first_name, :last_name, :job_title, :email))
+    get admin_contact_archives_crm_path(kind: "abbu")
+    expect(response).to have_http_status(:not_found)
+    Contact.find_by!(email: "jordan@example.test").update!(job_title: "Edited")
+    get admin_contact_archives_crm_path(kind: "json")
+    expect(response).to have_http_status(:conflict)
+    get admin_contact_archives_crm_path(kind: "json")
+    expect(response).to have_http_status(:forbidden)
+  end
+
+  it "restricts the receipt to the latest import and verified administrator" do
+    get admin_contact_archives_crm_path(kind: "json")
+    expect(response).to redirect_to(new_admin_user_session_path)
+    sign_in create(:admin_user)
+    post admin_contact_archives_verify_path, params: { records: files }
+    choice = { profile: "Morgan", position: "Operations Lead", account: create(:account).id }
+    post admin_contact_archives_import_path, params: choice
+    post admin_contact_archives_import_path, params: { jordan: "1", account: choice[:account] }
+    get admin_contact_archives_crm_path(kind: "json")
+    expect(JSON.parse(response.body).pluck("first_name")).to eq([ "Jordan" ])
+    sign_in create(:admin_user)
+    get admin_contact_archives_crm_path(kind: "json")
+    expect(response).to have_http_status(:forbidden)
+  end
+
   %w[tampered oversized renamed duplicate].each do |variant|
     it "rejects a #{variant} file and revokes the earlier verification" do
       sign_in create(:admin_user)
